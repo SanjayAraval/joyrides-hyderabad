@@ -1,0 +1,32 @@
+{
+  "name": "joyrides-hyderabad",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "seed:cars": "tsx scripts/seedCars.ts",
+    "create:admin": "tsx scripts/createAdmin.ts",
+    "check:rls": "tsx scripts/rlsCheck.ts",
+    "cleanup:rls": "tsx scripts/cleanupRlsCheck.ts",
+    "cleanup:owner-photos": "tsx scripts/cleanupOwnerPhotos.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.16",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.11"
+  }
+}
