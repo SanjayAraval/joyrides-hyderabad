@@ -25,14 +25,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="footer-brand-col">
             <a
               href="#hero"
-              className="brand-block footer-brand-link"
+              className="footer-brand-link"
               onClick={(e) => handleSection(e, '#hero')}
             >
-              <BrandLogo idSuffix="footer" />
-              <div className="brand-text">
-                <span className="brand-title">Joyrides</span>
-                <span className="brand-tagline footer-tagline">UNLIMITED KMS • HYDERABAD</span>
-              </div>
+              <BrandLogo variant="footer" />
             </a>
             <p className="footer-bio">
               Joyrides Self-Drive Car Rentals in Nizampet, Hyderabad. Hourly, daily (from ₹1,499),

@@ -18,6 +18,7 @@ import { AdminContactsPanel } from '../components/AdminContactsPanel';
 import { AdminDiscountsPanel } from '../components/AdminDiscountsPanel';
 import { AdminOffersPanel } from '../components/AdminOffersPanel';
 import { AdminOwnerApplicationsPanel } from '../components/AdminOwnerApplicationsPanel';
+import { BrandLogo } from '../components/BrandLogo';
 import { FLEET_CATEGORIES } from '../data/fleetData';
 import {
   AdminCarRecord,
@@ -555,6 +556,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
       <main className="admin-main">
         <div className="container admin-login-wrap">
           <div className="admin-login-card">
+            <div className="admin-login-brand">
+              <BrandLogo variant="admin" />
+            </div>
             <div className="admin-login-badge">
               <Lock size={15} />
               <span>JOYRIDES FLEET ADMIN</span>
@@ -625,7 +629,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
     <main className="admin-main">
       <div className="container">
         <div className="admin-topbar">
-          <div>
+          <div className="admin-topbar-identity">
+            <div className="admin-topbar-logo-row">
+              <BrandLogo variant="badge" />
+            </div>
             <div className="admin-pill-eyebrow">
               <ShieldCheck size={14} />
               <span>FLEET MANAGEMENT • {adminEmail}</span>

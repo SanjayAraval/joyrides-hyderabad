@@ -3,22 +3,21 @@ import React from 'react';
 interface FounderProfile {
   image: string;
   name: string;
-  role: string;
+  role?: string;
   alt: string;
 }
 
 const FOUNDERS: FounderProfile[] = [
   {
     image: '/images/founder-owner.webp',
-    name: 'Founder & Owner',
-    role: 'Managing Director — Joyrides Hyderabad',
-    alt: 'Joyrides Hyderabad Founder & Owner portrait',
+    name: 'Abhi Naidu',
+    role: 'Owner',
+    alt: 'Abhi Naidu, owner of Joyrides',
   },
   {
     image: '/images/founder-brother.webp',
-    name: 'Co-Founder',
-    role: 'Fleet & 24/7 Operations Lead',
-    alt: 'Joyrides Hyderabad Co-Founder portrait',
+    name: 'Rakesh',
+    alt: 'Rakesh',
   },
 ];
 
@@ -27,15 +26,7 @@ export const FoundersSection: React.FC = () => {
     <section id="founders" className="founders-section">
       <div className="container">
         <div className="founders-header">
-          <div className="section-eyebrow-dot">
-            <span className="dot" aria-hidden="true" />
-            <span>Our Leadership</span>
-          </div>
           <h2 className="founders-heading">Meet the Founders</h2>
-          <p className="founders-subtitle">
-            Hands-on local leadership committed to clean vehicles, honest pricing, and 24/7
-            customer care from our Nizampet-Miyapur Road hub.
-          </p>
         </div>
 
         <div className="founders-grid">
@@ -51,7 +42,7 @@ export const FoundersSection: React.FC = () => {
                 />
               </div>
               <h3 className="founder-name">{founder.name}</h3>
-              <p className="founder-role">{founder.role}</p>
+              {founder.role ? <p className="founder-role">{founder.role}</p> : null}
             </article>
           ))}
         </div>

@@ -38,11 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isHome, onNavigate }) => {
           className="brand-block"
           onClick={(e) => handleLinkClick(e, '#hero')}
         >
-          <BrandLogo idSuffix="nav" />
-          <div className="brand-text">
-            <span className="brand-title">Joyrides</span>
-            <span className="brand-tagline">UNLIMITED KMS • HYDERABAD</span>
-          </div>
+          <BrandLogo variant="navbar" />
         </a>
 
         <nav className="nav-center-menu" aria-label="Primary Navigation">

@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Tag,
 } from 'lucide-react';
+import { BrandLogo } from '../components/BrandLogo';
 import {
   ADDRESS_TEXT,
   AVAILABLE_FALLBACK_CARS,
@@ -340,7 +341,10 @@ export const BookPage: React.FC<BookPageProps> = ({
 
         <div className="book-page-layout">
           <div className="fast-booking-emerald-card">
-            <span className="fb-badge">24/7 INSTANT BOOKING</span>
+            <div className="book-card-brand-row">
+              <BrandLogo variant="badge" />
+              <span className="fb-badge">24/7 INSTANT BOOKING</span>
+            </div>
             <h1 className="fb-title">
               Reserve Your <span className="fb-title-gold">Joyrides</span> Vehicle
             </h1>
