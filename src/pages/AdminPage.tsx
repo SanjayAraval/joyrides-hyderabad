@@ -58,6 +58,11 @@ interface CarFormState {
   price_monthly: string;
   min_price_daily: string;
   available: boolean;
+  self_drive_available: boolean;
+  driver_available: boolean;
+  driver_price_daily: string;
+  driver_price_weekly: string;
+  driver_price_monthly: string;
   sort_order: string;
   image_url: string;
   gallery_urls: string[];
@@ -92,6 +97,11 @@ const emptyFormState = (nextSortOrder: number): CarFormState => ({
   price_monthly: '1399',
   min_price_daily: '1700',
   available: true,
+  self_drive_available: true,
+  driver_available: false,
+  driver_price_daily: '',
+  driver_price_weekly: '',
+  driver_price_monthly: '',
   sort_order: String(nextSortOrder),
   image_url: '',
   gallery_urls: [],
@@ -123,6 +133,11 @@ const formStateFromCar = (car: AdminCarRecord): CarFormState => ({
   price_monthly: String(car.price_monthly),
   min_price_daily: String(car.min_price_daily),
   available: car.available,
+  self_drive_available: car.self_drive_available ?? true,
+  driver_available: car.driver_available ?? false,
+  driver_price_daily: car.driver_price_daily ? String(car.driver_price_daily) : '',
+  driver_price_weekly: car.driver_price_weekly ? String(car.driver_price_weekly) : '',
+  driver_price_monthly: car.driver_price_monthly ? String(car.driver_price_monthly) : '',
   sort_order: String(car.sort_order),
   image_url: car.image_url,
   gallery_urls: [...(car.gallery_urls ?? [])],
@@ -426,6 +441,36 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
       return;
     }
 
+    if (!form.self_drive_available && !form.driver_available) {
+      setFormError('Enable at least one option: Self-drive available or Driver available.');
+      return;
+    }
+
+    const parsedDriverDaily = form.driver_price_daily.trim()
+      ? Number(form.driver_price_daily)
+      : null;
+    const parsedDriverWeekly = form.driver_price_weekly.trim()
+      ? Number(form.driver_price_weekly)
+      : null;
+    const parsedDriverMonthly = form.driver_price_monthly.trim()
+      ? Number(form.driver_price_monthly)
+      : null;
+
+    if (form.driver_available) {
+      if (!parsedDriverDaily || !Number.isFinite(parsedDriverDaily) || parsedDriverDaily <= 0) {
+        setFormError('Driver daily price is required (> ₹0) when Driver available is enabled.');
+        return;
+      }
+      if (parsedDriverWeekly !== null && (!Number.isFinite(parsedDriverWeekly) || parsedDriverWeekly <= 0)) {
+        setFormError('Driver weekly price must be greater than ₹0 when entered.');
+        return;
+      }
+      if (parsedDriverMonthly !== null && (!Number.isFinite(parsedDriverMonthly) || parsedDriverMonthly <= 0)) {
+        setFormError('Driver monthly price must be greater than ₹0 when entered.');
+        return;
+      }
+    }
+
     setSaving(true);
     try {
       const saved = await saveAdminCar({
@@ -446,6 +491,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
         price_monthly: Number(form.price_monthly),
         min_price_daily: Number(form.min_price_daily),
         available: form.available,
+        self_drive_available: form.self_drive_available,
+        driver_available: form.driver_available,
+        driver_price_daily: form.driver_available ? parsedDriverDaily : null,
+        driver_price_weekly: form.driver_available ? parsedDriverWeekly : null,
+        driver_price_monthly: form.driver_available ? parsedDriverMonthly : null,
         sort_order: Number(form.sort_order),
         image_url: form.image_url,
         gallery_urls:
@@ -776,6 +826,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
                   <div className="admin-car-title-line">
                     <h2>{car.name}</h2>
                     <span className="admin-category-chip">{car.category}</span>
+                    {car.driver_available && <span className="admin-driver-chip">Driver</span>}
+                    {car.self_drive_available === false && (
+                      <span className="admin-hidden-chip">No Self-Drive</span>
+                    )}
                     {!car.available && <span className="admin-hidden-chip">Hidden</span>}
                   </div>
                   <div className="admin-car-meta">
@@ -792,6 +846,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
                     <span>
                       Daily <strong>{formatINR(car.price_daily)}</strong>
                     </span>
+                    {car.driver_available && car.driver_price_daily && (
+                      <>
+                        <span>•</span>
+                        <span>
+                          Driver <strong>{formatINR(car.driver_price_daily)}</strong>
+                        </span>
+                      </>
+                    )}
                     <span>•</span>
                     <span className="admin-floor-chip">
                       Floor {formatINR(car.min_price_daily)}
@@ -1093,14 +1155,90 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
                 </div>
               </div>
 
-              <label className="admin-checkbox-row">
-                <input
-                  type="checkbox"
-                  checked={form.available}
-                  onChange={(e) => setForm((prev) => ({ ...prev, available: e.target.checked }))}
-                />
-                <span>Available on public fleet &amp; /cars/{form.slug || '<slug>'}</span>
-              </label>
+              <div className="admin-toggles-stack">
+                <label className="admin-checkbox-row">
+                  <input
+                    type="checkbox"
+                    checked={form.available}
+                    onChange={(e) => setForm((prev) => ({ ...prev, available: e.target.checked }))}
+                  />
+                  <span>Available on public fleet &amp; /cars/{form.slug || '<slug>'}</span>
+                </label>
+
+                <label className="admin-checkbox-row">
+                  <input
+                    id="car-self-drive-available"
+                    type="checkbox"
+                    checked={form.self_drive_available}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, self_drive_available: e.target.checked }))
+                    }
+                  />
+                  <span>Self-drive available</span>
+                </label>
+
+                <label className="admin-checkbox-row">
+                  <input
+                    id="car-driver-available"
+                    type="checkbox"
+                    checked={form.driver_available}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, driver_available: e.target.checked }))
+                    }
+                  />
+                  <span>Driver available (chauffeur-driven pricing option)</span>
+                </label>
+              </div>
+
+              {form.driver_available && (
+                <div className="admin-driver-pricing-panel">
+                  <strong className="admin-driver-panel-title">With Driver Pricing (₹/day)</strong>
+                  <div className="admin-form-grid three">
+                    <div className="admin-field">
+                      <label htmlFor="car-driver-daily">DRIVER DAILY (₹) *</label>
+                      <input
+                        id="car-driver-daily"
+                        type="number"
+                        min={1}
+                        required={form.driver_available}
+                        placeholder="e.g. 2499"
+                        value={form.driver_price_daily}
+                        onChange={(e) =>
+                          setForm((prev) => ({ ...prev, driver_price_daily: e.target.value }))
+                        }
+                      />
+                    </div>
+
+                    <div className="admin-field">
+                      <label htmlFor="car-driver-weekly">DRIVER WEEKLY (₹)</label>
+                      <input
+                        id="car-driver-weekly"
+                        type="number"
+                        min={1}
+                        placeholder="Optional"
+                        value={form.driver_price_weekly}
+                        onChange={(e) =>
+                          setForm((prev) => ({ ...prev, driver_price_weekly: e.target.value }))
+                        }
+                      />
+                    </div>
+
+                    <div className="admin-field">
+                      <label htmlFor="car-driver-monthly">DRIVER MONTHLY (₹)</label>
+                      <input
+                        id="car-driver-monthly"
+                        type="number"
+                        min={1}
+                        placeholder="Optional"
+                        value={form.driver_price_monthly}
+                        onChange={(e) =>
+                          setForm((prev) => ({ ...prev, driver_price_monthly: e.target.value }))
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <AdminCarPhotoUploader
                 slugHint={form.slug || form.name || 'car'}

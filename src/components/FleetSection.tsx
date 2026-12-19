@@ -14,7 +14,12 @@ import { DiscountRow } from '../lib/supabase';
 interface FleetSectionProps {
   cars?: CarItem[];
   autoDiscounts?: DiscountRow[];
-  onBookCar: (carName: string, category: Exclude<FleetCategory, 'All Fleet'>, plan: RentalPlan) => void;
+  onBookCar: (
+    carSlug: string,
+    category: Exclude<FleetCategory, 'All Fleet'>,
+    plan: RentalPlan,
+    mode?: 'self' | 'driver'
+  ) => void;
   onSelectCar: (slug: string, plan: RentalPlan) => void;
 }
 
@@ -49,8 +54,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
           <h2 className="fleet-title">Unlimited-Km Daily, Weekly &amp; Monthly Fleet</h2>
           <div className="fleet-accent-bar" aria-hidden="true" />
           <p className="fleet-subtitle">
-            Starting from ₹1,499/day with unlimited kilometers. Choose Manual or Automatic across
-            hourly, daily, weekly, and monthly self-drive plans.
+            Choose Manual or Automatic across hourly, daily, weekly, and monthly self-drive plans.
           </p>
         </div>
 
@@ -111,11 +115,23 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
         <div className="fleet-grid-rentq">
           {visibleCars.map((car) => {
             const carHref = `/cars/${car.id}`;
+            const isDriverOnly = car.selfDriveAvailable === false && Boolean(car.driverAvailable);
             const handleOpenCar = (e: React.MouseEvent) => {
               e.preventDefault();
               onSelectCar(car.id, plan);
             };
-            const bestDiscount = getBestAutoDiscountForCar(autoDiscounts, car, plan);
+            const bestDiscount = isDriverOnly
+              ? null
+              : getBestAutoDiscountForCar(autoDiscounts, car, plan);
+
+            const displayPrice =
+              isDriverOnly && car.driverPrices
+                ? (plan === 'weekly'
+                    ? car.driverPrices.weekly
+                    : plan === 'monthly'
+                      ? car.driverPrices.monthly
+                      : car.driverPrices.daily) ?? car.driverPrices.daily
+                : car.prices[plan];
 
             return (
               <article key={car.id} className="car-catalog-card">
@@ -126,11 +142,13 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                         {car.name}
                       </a>
                     </h3>
-                    {bestDiscount && (
+                    {bestDiscount ? (
                       <span className="car-discount-badge" title={bestDiscount.discount.title}>
                         {bestDiscount.badgeText}
                       </span>
-                    )}
+                    ) : isDriverOnly ? (
+                      <span className="car-driver-pill">With Driver</span>
+                    ) : null}
                   </div>
                   <p className="car-card-category">{car.category}</p>
                 </div>
@@ -138,7 +156,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                 <a href={carHref} className="car-card-image-box" onClick={handleOpenCar}>
                   <img
                     src={getCarThumbnailUrl(car.image)}
-                    alt={`${car.name} unlimited-km self-drive rental`}
+                    alt={`${car.name} ${isDriverOnly ? 'with driver' : 'unlimited-km self-drive'} rental`}
                     width={600}
                     height={375}
                     loading="lazy"
@@ -161,9 +179,9 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                         <strong>{formatINR(bestDiscount.finalPrice)}</strong>
                       </>
                     ) : (
-                      <strong>{formatINR(car.prices[plan])}</strong>
+                      <strong>{formatINR(displayPrice)}</strong>
                     )}
-                    <span> / day</span>
+                    <span>{isDriverOnly ? ' / day with driver' : ' / day'}</span>
                   </div>
                   <span className="car-plan-pill">{plan.toUpperCase()} PLAN</span>
                 </div>
@@ -175,7 +193,14 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
                   <button
                     type="button"
                     className="car-book-btn"
-                    onClick={() => onBookCar(car.name, car.category, plan)}
+                    onClick={() =>
+                      onBookCar(
+                        car.id,
+                        car.category,
+                        plan,
+                        isDriverOnly ? 'driver' : 'self'
+                      )
+                    }
                   >
                     Book Now
                   </button>

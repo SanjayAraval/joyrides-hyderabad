@@ -24,6 +24,12 @@ export const Navbar: React.FC<NavbarProps> = ({ isHome, onNavigate }) => {
     onNavigate('/', hash);
   };
 
+  const handleRouteClick = (e: React.MouseEvent, target: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(target);
+  };
+
   return (
     <header className="rentq-navbar">
       <div className="container nav-inner">
@@ -54,9 +60,16 @@ export const Navbar: React.FC<NavbarProps> = ({ isHome, onNavigate }) => {
 
         <div className="nav-actions">
           <a
-            href="#contact"
+            href="/list-your-car"
+            className="nav-list-pill"
+            onClick={(e) => handleRouteClick(e, '/list-your-car')}
+          >
+            List Your Car
+          </a>
+          <a
+            href="/book"
             className="nav-book-pill"
-            onClick={(e) => handleLinkClick(e, '#contact')}
+            onClick={(e) => handleRouteClick(e, '/book')}
           >
             Book Now
           </a>
@@ -84,13 +97,22 @@ export const Navbar: React.FC<NavbarProps> = ({ isHome, onNavigate }) => {
               {item.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="mobile-drawer-cta"
-            onClick={(e) => handleLinkClick(e, '#contact')}
-          >
-            Book Now
-          </a>
+          <div className="mobile-drawer-actions">
+            <a
+              href="/list-your-car"
+              className="mobile-drawer-outline-cta"
+              onClick={(e) => handleRouteClick(e, '/list-your-car')}
+            >
+              List Your Car
+            </a>
+            <a
+              href="/book"
+              className="mobile-drawer-cta"
+              onClick={(e) => handleRouteClick(e, '/book')}
+            >
+              Book Now
+            </a>
+          </div>
         </div>
       )}
     </header>

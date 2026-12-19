@@ -6,7 +6,8 @@ export type FleetCategory =
   | 'Premium Hatchbacks'
   | 'Compact SUVs'
   | 'SUVs'
-  | '7-Seater MPVs & SUVs';
+  | '7-Seater MPVs & SUVs'
+  | 'Tempo Traveller';
 
 export interface CarGalleryImage {
   src: string;
@@ -22,6 +23,12 @@ export interface CarSpecDetails {
   pickup: string;
 }
 
+export interface DriverPrices {
+  daily: number;
+  weekly?: number | null;
+  monthly?: number | null;
+}
+
 export interface CarItem {
   id: string;
   name: string;
@@ -30,6 +37,10 @@ export interface CarItem {
   tagline: string;
   hourlyRate: number;
   prices: Record<RentalPlan, number>;
+  available?: boolean;
+  selfDriveAvailable?: boolean;
+  driverAvailable?: boolean;
+  driverPrices?: DriverPrices;
   image: string;
   gallery: CarGalleryImage[];
   specDetails: CarSpecDetails;
@@ -52,6 +63,7 @@ export const FLEET_CATEGORIES: Exclude<FleetCategory, 'All Fleet'>[] = [
   'Compact SUVs',
   'SUVs',
   '7-Seater MPVs & SUVs',
+  'Tempo Traveller',
 ];
 
 const DEFAULT_INCLUDED_ITEMS: string[] = [
@@ -485,10 +497,64 @@ export const FLEET_CARS: CarItem[] = [
     included: DEFAULT_INCLUDED_ITEMS,
     faqs: buildCarFaqs('Toyota Innova Crysta', 3499, 'Automatic & Manual'),
   },
+  {
+    id: 'tempo-traveller',
+    name: 'Tempo Traveller',
+    category: 'Tempo Traveller',
+    specs: '12 Seats • Manual + Driver • Group & Outstation',
+    tagline:
+      'Chauffeur-driven Tempo Traveller for family weddings, corporate outings, airport transfers, and Telangana & outstation group trips.',
+    hourlyRate: 450,
+    prices: { daily: 4500, weekly: 4000, monthly: 3500 },
+    available: false,
+    selfDriveAvailable: false,
+    driverAvailable: true,
+    driverPrices: { daily: 4500, weekly: 4000, monthly: 3500 },
+    image: '/images/fleet-tempo-traveller.webp',
+    gallery: [
+      {
+        src: '/images/fleet-tempo-traveller.webp',
+        alt: 'Spacious white Tempo Traveller for chauffeur-driven group travel in Hyderabad',
+      },
+      {
+        src: '/images/service-handover-emerald.jpg',
+        alt: 'Joyrides Hyderabad fleet inspection and customer support team',
+      },
+    ],
+    specDetails: {
+      seats: '12 Seater',
+      transmission: 'Manual (With Driver)',
+      fuelType: 'Diesel',
+      mileage: '10–12 km/l',
+      kilometerLimit: 'Chauffeur-Driven Package',
+      pickup: '24/7 Nizampet Hub / Doorstep',
+    },
+    included: [
+      'Experienced commercial chauffeur included',
+      'Pushback seats & high-roof AC cabin',
+      '24/7 roadside assistance across Hyderabad',
+      'Doorstep & airport pickup available',
+      'Clean, sanitised & inspected before departure',
+    ],
+    faqs: [
+      {
+        question: 'Is Tempo Traveller available for self-drive?',
+        answer:
+          'No, our Tempo Traveller is offered exclusively with a professional driver for city, airport, wedding, and outstation group travel.',
+      },
+      {
+        question: 'What is included in the chauffeur-driven rate?',
+        answer:
+          'Rates vary by trip itinerary, kilometers, and outstation days. Click Book Now or message us on WhatsApp for an instant custom quote.',
+      },
+    ],
+  },
 ];
 
+export const AVAILABLE_FALLBACK_CARS: CarItem[] = FLEET_CARS.filter((car) => car.available !== false);
+
 export const getCarBySlug = (slug: string): CarItem | undefined =>
-  FLEET_CARS.find((car) => car.id === slug);
+  AVAILABLE_FALLBACK_CARS.find((car) => car.id === slug);
 
 export interface HowStep {
   step: string;
@@ -582,33 +648,38 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    image: '/images/customer-delivery-5.webp',
-    alt: 'Customer picking up Mahindra Thar SUV from Joyrides Hyderabad',
+    image: '/images/gallery-1.webp',
+    alt: 'Customer picking up red hatchback at Joyrides Hyderabad',
     sizeClass: 'gm-tall',
   },
   {
-    image: '/images/customer-delivery-2.webp',
-    alt: 'Self-drive hatchback handover in Nizampet Hyderabad',
-    sizeClass: 'gm-short',
-  },
-  {
-    image: '/images/customer-delivery-3.webp',
-    alt: 'Family self-drive Maruti SUV pickup at Joyrides',
+    image: '/images/gallery-2.webp',
+    alt: 'Self-drive compact SUV handover in Nizampet',
     sizeClass: 'gm-mid',
   },
   {
-    image: '/images/customer-delivery-1.webp',
-    alt: 'Clean sedan ready for unlimited kilometer self-drive',
-    sizeClass: 'gm-short',
-  },
-  {
-    image: '/images/customer-delivery-4.webp',
-    alt: '24-hour night car handover in Hyderabad',
+    image: '/images/gallery-3.webp',
+    alt: 'Red SUV ready for unlimited-km journey from Hyderabad',
     sizeClass: 'gm-tall',
   },
   {
-    image: '/images/customer-delivery-6.webp',
-    alt: 'Maruti Swift self-drive rental handover in Hyderabad',
+    image: '/images/gallery-7-tempo-traveller.webp',
+    alt: 'White Tempo Traveller with driver for group and outstation trips',
+    sizeClass: 'gm-short',
+  },
+  {
+    image: '/images/gallery-4.webp',
+    alt: 'Customer standing beside grey hatchback at Joyrides hub',
+    sizeClass: 'gm-mid',
+  },
+  {
+    image: '/images/gallery-5.webp',
+    alt: 'Dark blue SUV prepared for self-drive delivery in Hyderabad',
+    sizeClass: 'gm-tall',
+  },
+  {
+    image: '/images/gallery-6.webp',
+    alt: 'Clean blue hatchback ready for pickup at Nizampet-Miyapur Road',
     sizeClass: 'gm-mid',
   },
 ];

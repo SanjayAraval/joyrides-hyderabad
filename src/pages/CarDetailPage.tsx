@@ -46,9 +46,10 @@ interface CarDetailPageProps {
   initialPlan?: RentalPlan;
   onNavigate: (path: string, hash?: string) => void;
   onBookCar: (
-    carName: string,
+    carSlug: string,
     category: Exclude<FleetCategory, 'All Fleet'>,
-    plan: RentalPlan
+    plan: RentalPlan,
+    mode?: 'self' | 'driver'
   ) => void;
 }
 
@@ -107,6 +108,7 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
   onBookCar,
 }) => {
   const [selectedPlan, setSelectedPlan] = useState<RentalPlan>(initialPlan);
+  const [bookingMode, setBookingMode] = useState<'self' | 'driver'>('self');
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
   const [openFaq, setOpenFaq] = useState<number>(0);
   const [offerOpen, setOfferOpen] = useState<boolean>(false);
@@ -131,6 +133,9 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
     setActivePhotoIndex(0);
     setOpenFaq(0);
     setSelectedPlan(initialPlan);
+    setBookingMode(
+      car && car.selfDriveAvailable === false && car.driverAvailable ? 'driver' : 'self'
+    );
     setOfferOpen(false);
     setOfferError(null);
     setSubmittedOffer(null);
@@ -139,7 +144,10 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
     setCouponError(null);
     setAppliedCoupon(null);
     if (car) {
-      document.title = `${car.name} Self-Drive Rental | Joyrides Hyderabad`;
+      document.title =
+        car.selfDriveAvailable === false && car.driverAvailable
+          ? `${car.name} With Driver | Joyrides Hyderabad`
+          : `${car.name} Self-Drive Rental | Joyrides Hyderabad`;
       const bestDaily = getBestAutoDiscountForCar(autoDiscounts, car, 'daily');
       setOfferAmount(String(bestDaily ? bestDaily.finalPrice : car.prices.daily));
     } else {
@@ -192,23 +200,50 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
   }
 
   const activePhoto = car.gallery[activePhotoIndex] ?? car.gallery[0];
-  const activeAutoDiscount = getBestAutoDiscountForCar(autoDiscounts, car, selectedPlan);
-  const selectedPlanBasePrice = car.prices[selectedPlan];
+  const canSelfDrive = car.selfDriveAvailable !== false;
+  const canWithDriver = Boolean(car.driverAvailable);
+  const effectiveMode: 'self' | 'driver' =
+    !canSelfDrive && canWithDriver
+      ? 'driver'
+      : bookingMode === 'driver' && canWithDriver
+        ? 'driver'
+        : 'self';
+
+  const getDriverPlanPrice = (planKey: RentalPlan): number | null => {
+    if (!car.driverPrices) return null;
+    if (planKey === 'weekly') return car.driverPrices.weekly ?? null;
+    if (planKey === 'monthly') return car.driverPrices.monthly ?? null;
+    return car.driverPrices.daily;
+  };
+
+  const activeAutoDiscount =
+    effectiveMode === 'self' ? getBestAutoDiscountForCar(autoDiscounts, car, selectedPlan) : null;
+  const selectedPlanBasePrice =
+    effectiveMode === 'driver'
+      ? (getDriverPlanPrice(selectedPlan) ?? car.prices[selectedPlan])
+      : car.prices[selectedPlan];
   const selectedPlanAutoPrice = activeAutoDiscount
     ? activeAutoDiscount.finalPrice
     : selectedPlanBasePrice;
 
-  // Coupons apply on original plan price (no stacking with auto discount)
-  const couponDiscountedPrice = appliedCoupon
-    ? computeDiscountedPrice(selectedPlanBasePrice, appliedCoupon.type, appliedCoupon.value)
-    : null;
+  // Coupons apply on original self-drive plan price only (no stacking with auto discount)
+  const couponDiscountedPrice =
+    effectiveMode === 'self' && appliedCoupon
+      ? computeDiscountedPrice(selectedPlanBasePrice, appliedCoupon.type, appliedCoupon.value)
+      : null;
 
   const effectiveDisplayPrice = couponDiscountedPrice ?? selectedPlanAutoPrice;
 
   const directWhatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Joyrides Hyderabad, I'm interested in renting the ${car.name} (${selectedPlan.toUpperCase()} plan @ ${formatINR(
-      effectiveDisplayPrice
-    )}/day, Unlimited Kms). Please share availability.`
+    effectiveMode === 'driver'
+      ? `Hello Joyrides Hyderabad, I'm interested in renting the ${car.name} With driver (${selectedPlan.toUpperCase()} plan${
+          getDriverPlanPrice(selectedPlan)
+            ? ` @ ${formatINR(getDriverPlanPrice(selectedPlan)!)}/day with driver`
+            : ' — custom quote'
+        }). Please share availability.`
+      : `Hello Joyrides Hyderabad, I'm interested in renting the ${car.name} Self-drive (${selectedPlan.toUpperCase()} plan @ ${formatINR(
+          effectiveDisplayPrice
+        )}/day, Unlimited Kms). Please share availability.`
   )}`;
 
   const todayIst = getTodayIstDate();
@@ -461,10 +496,36 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
             <h1 className="car-detail-title">{car.name}</h1>
             <p className="car-detail-tagline">{car.tagline}</p>
 
+            {canWithDriver && (
+              <div className="car-mode-selector" role="group" aria-label="Rental service mode">
+                {canSelfDrive && (
+                  <button
+                    type="button"
+                    className={`car-mode-pill ${effectiveMode === 'self' ? 'active' : ''}`}
+                    onClick={() => setBookingMode('self')}
+                  >
+                    Self-drive
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={`car-mode-pill ${effectiveMode === 'driver' ? 'active' : ''}`}
+                  onClick={() => setBookingMode('driver')}
+                >
+                  With driver
+                </button>
+              </div>
+            )}
+
             <div className="car-pricing-grid" role="radiogroup" aria-label="Select rental plan">
               {PLAN_OPTIONS.map((opt) => {
                 const isSelected = selectedPlan === opt.key;
-                const tierDiscount = getBestAutoDiscountForCar(autoDiscounts, car, opt.key);
+                const tierDiscount =
+                  effectiveMode === 'self'
+                    ? getBestAutoDiscountForCar(autoDiscounts, car, opt.key)
+                    : null;
+                const driverRate = getDriverPlanPrice(opt.key);
+
                 return (
                   <button
                     key={opt.key}
@@ -477,35 +538,63 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
                     <div className="tier-top">
                       <span className="tier-name">{opt.label}</span>
                       <span className="tier-tag">
-                        {tierDiscount ? tierDiscount.badgeText : opt.tag}
+                        {effectiveMode === 'driver'
+                          ? 'With driver'
+                          : tierDiscount
+                            ? tierDiscount.badgeText
+                            : opt.tag}
                       </span>
                     </div>
                     <div className="tier-amount">
-                      {tierDiscount ? (
+                      {effectiveMode === 'driver' ? (
+                        driverRate ? (
+                          <>
+                            <strong>{formatINR(driverRate)}</strong>
+                            <span>/day</span>
+                          </>
+                        ) : (
+                          <strong>On Request</strong>
+                        )
+                      ) : tierDiscount ? (
                         <>
                           <s className="tier-original-price">
                             {formatINR(tierDiscount.originalPrice)}
                           </s>
                           <strong>{formatINR(tierDiscount.finalPrice)}</strong>
+                          <span>/day</span>
                         </>
                       ) : (
-                        <strong>{formatINR(car.prices[opt.key])}</strong>
+                        <>
+                          <strong>{formatINR(car.prices[opt.key])}</strong>
+                          <span>/day</span>
+                        </>
                       )}
-                      <span>/day</span>
                     </div>
                     <span className="tier-note">
-                      {tierDiscount ? tierDiscount.discount.title : opt.note}
+                      {effectiveMode === 'driver'
+                        ? 'with driver'
+                        : tierDiscount
+                          ? tierDiscount.discount.title
+                          : opt.note}
                     </span>
                   </button>
                 );
               })}
             </div>
 
+            {effectiveMode === 'driver' && (
+              <p className="car-driver-mode-note">
+                Make an Offer and automatic discounts apply to self-drive prices only. Final
+                chauffeur allowance &amp; trip quote are confirmed on WhatsApp.
+              </p>
+            )}
+
             <div className="car-hourly-note">
               <Clock size={15} />
               <span>
-                Hourly slots available from <strong>{formatINR(car.hourlyRate)}/hr</strong> •
-                Refundable security deposit confirmed upfront.
+                {effectiveMode === 'driver'
+                  ? 'Professional driver option for city rides, airport pickups, weddings & outstation trips.'
+                  : `Hourly slots available from ${formatINR(car.hourlyRate)}/hr • Refundable security deposit confirmed upfront.`}
               </span>
             </div>
 
@@ -513,20 +602,22 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
               <button
                 type="button"
                 className="car-detail-btn-primary"
-                onClick={() => onBookCar(car.name, car.category, selectedPlan)}
+                onClick={() => onBookCar(car.id, car.category, selectedPlan, effectiveMode)}
               >
                 <Calendar size={17} />
-                <span>Book Now</span>
+                <span>{effectiveMode === 'driver' ? 'Book With Driver' : 'Book Now'}</span>
               </button>
 
-              <button
-                type="button"
-                className="car-detail-btn-offer"
-                onClick={handleOpenOffer}
-              >
-                <BadgeIndianRupee size={17} />
-                <span>Make an Offer</span>
-              </button>
+              {effectiveMode === 'self' && canSelfDrive && (
+                <button
+                  type="button"
+                  className="car-detail-btn-offer"
+                  onClick={handleOpenOffer}
+                >
+                  <BadgeIndianRupee size={17} />
+                  <span>Make an Offer</span>
+                </button>
+              )}
 
               <a
                 href={directWhatsappUrl}

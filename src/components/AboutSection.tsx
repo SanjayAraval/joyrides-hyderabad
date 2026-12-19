@@ -23,8 +23,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onScrollTo }) => {
           </div>
           <div className="about-inset-photo-wrap">
             <img
-              src="/images/customer-delivery-5.webp"
-              alt="Well-maintained Mahindra Thar self-drive SUV ready for handover"
+              src="/images/about-photo-mg-owner.webp"
+              alt="Joyrides customer delivery with MG SUV in Hyderabad"
               className="about-inset-photo"
               loading="lazy"
             />

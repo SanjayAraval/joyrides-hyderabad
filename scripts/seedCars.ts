@@ -58,7 +58,12 @@ async function main() {
       price_monthly: car.prices.monthly,
       included: car.included,
       faqs: car.faqs,
-      available: true,
+      available: car.available !== false,
+      self_drive_available: car.selfDriveAvailable !== false,
+      driver_available: car.driverAvailable ?? false,
+      driver_price_daily: car.driverPrices?.daily ?? null,
+      driver_price_weekly: car.driverPrices?.weekly ?? null,
+      driver_price_monthly: car.driverPrices?.monthly ?? null,
       sort_order: index + 1,
     })
   );

@@ -34,6 +34,11 @@ export type CarRow = {
   included: string[];
   faqs: CarFaqJson[];
   available: boolean;
+  self_drive_available: boolean;
+  driver_available: boolean;
+  driver_price_daily: number | null;
+  driver_price_weekly: number | null;
+  driver_price_monthly: number | null;
   sort_order: number;
   created_at: string;
   updated_at: string;
@@ -116,7 +121,21 @@ export type Database = {
     Tables: {
       cars: {
         Row: CarRow;
-        Insert: Omit<CarRow, 'created_at' | 'updated_at'> & {
+        Insert: Omit<
+          CarRow,
+          | 'created_at'
+          | 'updated_at'
+          | 'driver_available'
+          | 'driver_price_daily'
+          | 'driver_price_weekly'
+          | 'driver_price_monthly'
+          | 'self_drive_available'
+        > & {
+          driver_available?: boolean;
+          driver_price_daily?: number | null;
+          driver_price_weekly?: number | null;
+          driver_price_monthly?: number | null;
+          self_drive_available?: boolean;
           created_at?: string;
           updated_at?: string;
         };

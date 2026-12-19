@@ -1,15 +1,11 @@
 import React, { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
-import {
-  ContactSection,
-  mapCategoryToSelect,
-  mapPlanToDuration,
-  PrefillBooking,
-} from './components/ContactSection';
+import { ContactSection } from './components/ContactSection';
 import { FaqSection } from './components/FaqSection';
 import { FleetSection } from './components/FleetSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
+import { FoundersSection } from './components/FoundersSection';
 import { GallerySection } from './components/GallerySection';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
@@ -17,12 +13,18 @@ import { ListYourCarSection } from './components/ListYourCarSection';
 import { Navbar } from './components/Navbar';
 import { ServicesSection } from './components/ServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { CarItem, FLEET_CARS, FleetCategory, RentalPlan } from './data/fleetData';
+import {
+  AVAILABLE_FALLBACK_CARS,
+  CarItem,
+  FleetCategory,
+  RentalPlan,
+} from './data/fleetData';
 import { DiscountRow } from './lib/supabase';
 import { getActiveAutoDiscounts, getCarBySlug, getCars } from './lib/supabaseQueries';
 import type { LegalRoute } from './pages/LegalPage';
 
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+const BookPage = lazy(() => import('./pages/BookPage').then((m) => ({ default: m.BookPage })));
 const CarDetailPage = lazy(() =>
   import('./pages/CarDetailPage').then((m) => ({ default: m.CarDetailPage }))
 );
@@ -46,6 +48,7 @@ const isLegalRoute = (path: string): path is LegalRoute =>
 const isAdminRoute = (path: string): boolean =>
   /^\/admin(?:\/(discounts|offers|applications|contacts))?\/?$/.test(path);
 
+const isBookRoute = (path: string): boolean => /^\/book\/?$/.test(path);
 const isListYourCarRoute = (path: string): boolean => /^\/list-your-car\/?$/.test(path);
 const isWhatsappOffersRoute = (path: string): boolean => /^\/whatsapp-offers\/?$/.test(path);
 const isUnsubscribeRoute = (path: string): boolean => /^\/unsubscribe\/?$/.test(path);
@@ -57,9 +60,9 @@ const extractCarSlug = (path: string): string | null => {
 
 export function App() {
   const [pathname, setPathname] = useState<string>(() => window.location.pathname || '/');
-  const [prefill, setPrefill] = useState<PrefillBooking | null>(null);
+  const [locationSearch, setLocationSearch] = useState<string>(() => window.location.search || '');
   const [carDetailPlan, setCarDetailPlan] = useState<RentalPlan>('daily');
-  const [fleetCars, setFleetCars] = useState<CarItem[]>(FLEET_CARS);
+  const [fleetCars, setFleetCars] = useState<CarItem[]>(AVAILABLE_FALLBACK_CARS);
   const [autoDiscounts, setAutoDiscounts] = useState<DiscountRow[]>([]);
   const [detailState, setDetailState] = useState<{
     slug: string | null;
@@ -90,6 +93,7 @@ export function App() {
   useEffect(() => {
     const onPopState = () => {
       setPathname(window.location.pathname || '/');
+      setLocationSearch(window.location.search || '');
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -99,6 +103,7 @@ export function App() {
     if (
       !extractCarSlug(pathname) &&
       !isAdminRoute(pathname) &&
+      !isBookRoute(pathname) &&
       !isListYourCarRoute(pathname) &&
       !isWhatsappOffersRoute(pathname) &&
       !isUnsubscribeRoute(pathname)
@@ -117,33 +122,43 @@ export function App() {
 
   const navigate = useCallback(
     (path: string, hash?: string) => {
-      const normalized = path || '/';
-      if (normalized !== pathname) {
-        window.history.pushState({}, '', hash ? `${normalized}${hash}` : normalized);
-        setPathname(normalized);
+      const [rawPath, rawQuery] = (path || '/').split('?');
+      const normalizedPath = rawPath || '/';
+      const normalizedSearch = rawQuery ? `?${rawQuery}` : '';
+      const currentKey = `${pathname}${locationSearch}`;
+      const nextKey = `${normalizedPath}${normalizedSearch}`;
+
+      if (nextKey !== currentKey) {
+        window.history.pushState({}, '', hash ? `${nextKey}${hash}` : nextKey);
+        setPathname(normalizedPath);
+        setLocationSearch(normalizedSearch);
         if (hash) {
           setTimeout(() => scrollToHash(hash), 80);
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       } else if (hash) {
-        window.history.replaceState({}, '', `${normalized}${hash}`);
+        window.history.replaceState({}, '', `${nextKey}${hash}`);
         scrollToHash(hash);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    [pathname, scrollToHash]
+    [pathname, locationSearch, scrollToHash]
   );
 
   const handleBookCar = useCallback(
-    (carName: string, category: Exclude<FleetCategory, 'All Fleet'>, plan: RentalPlan) => {
-      setPrefill({
-        carName,
-        carType: mapCategoryToSelect(category),
-        duration: mapPlanToDuration(plan),
-      });
-      navigate('/', '#contact');
+    (
+      carSlug: string,
+      _category: Exclude<FleetCategory, 'All Fleet'>,
+      plan: RentalPlan,
+      mode: 'self' | 'driver' = 'self'
+    ) => {
+      const params = new URLSearchParams();
+      if (carSlug) params.set('car', carSlug);
+      params.set('plan', plan);
+      params.set('mode', mode);
+      navigate(`/book?${params.toString()}`);
     },
     [navigate]
   );
@@ -158,6 +173,7 @@ export function App() {
 
   const onLegalPage = isLegalRoute(pathname);
   const onAdminPage = isAdminRoute(pathname);
+  const onBookPage = isBookRoute(pathname);
   const onListYourCarPage = isListYourCarRoute(pathname);
   const onWhatsappOffersPage = isWhatsappOffersRoute(pathname);
   const onUnsubscribePage = isUnsubscribeRoute(pathname);
@@ -199,6 +215,7 @@ export function App() {
           !onLegalPage &&
           !onCarDetailPage &&
           !onAdminPage &&
+          !onBookPage &&
           !onListYourCarPage &&
           !onWhatsappOffersPage &&
           !onUnsubscribePage
@@ -209,6 +226,13 @@ export function App() {
       <Suspense fallback={<main className="legal-page-main" />}>
         {onAdminPage ? (
           <AdminPage onNavigate={navigate} onCarsMutated={refreshCars} />
+        ) : onBookPage ? (
+          <BookPage
+            cars={fleetCars}
+            autoDiscounts={autoDiscounts}
+            locationSearch={locationSearch}
+            onNavigate={navigate}
+          />
         ) : onLegalPage ? (
           <LegalPage route={pathname} onNavigate={navigate} />
         ) : onListYourCarPage ? (
@@ -228,9 +252,9 @@ export function App() {
           />
         ) : (
           <main>
-            <HeroSection onScrollTo={scrollToHash} />
+            <HeroSection onScrollTo={scrollToHash} onNavigate={navigate} />
             <AboutSection onScrollTo={scrollToHash} />
-            <ServicesSection />
+            <ServicesSection onNavigate={navigate} />
             <FleetSection
               cars={fleetCars}
               autoDiscounts={autoDiscounts}
@@ -242,12 +266,8 @@ export function App() {
             <GallerySection />
             <ListYourCarSection onNavigate={navigate} />
             <FaqSection />
-            <ContactSection
-              prefill={prefill}
-              cars={fleetCars}
-              autoDiscounts={autoDiscounts}
-              onNavigate={(path) => navigate(path)}
-            />
+            <ContactSection onNavigate={(path) => navigate(path)} />
+            <FoundersSection />
           </main>
         )}
       </Suspense>

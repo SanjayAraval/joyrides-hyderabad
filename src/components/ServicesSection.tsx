@@ -1,13 +1,14 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../data/fleetData';
 
-export const ServicesSection: React.FC = () => {
-  const unlimitedWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hello Joyrides Hyderabad, I would like to book an Unlimited Kilometers self-drive car.'
-  )}`;
-  const hubWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hello Joyrides Hyderabad, I would like to schedule a 24/7 pickup from your Nizampet hub.'
+interface ServicesSectionProps {
+  onNavigate: (path: string, hash?: string) => void;
+}
+
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) => {
+  const driverWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    'Hello Joyrides Hyderabad, I would like to enquire about a car with a professional driver for city, airport, outstation, or wedding travel.'
   )}`;
 
   return (
@@ -18,7 +19,7 @@ export const ServicesSection: React.FC = () => {
             <span className="dot" aria-hidden="true" />
             <span>Our Services</span>
           </div>
-          <h2 className="svc-heading">Flexible Self-Drive Options In Hyderabad</h2>
+          <h2 className="svc-heading">Flexible Self-Drive &amp; Chauffeur Options In Hyderabad</h2>
         </div>
 
         <div className="svc-ref-grid">
@@ -34,13 +35,15 @@ export const ServicesSection: React.FC = () => {
               <h3>Unlimited-Km Self-Drive</h3>
               <p>
                 Drive across Hyderabad or outstation without worrying about odometer limits.
-                Well-maintained Manual &amp; Automatic cars starting from ₹1,499/day.
+                Well-maintained Manual &amp; Automatic cars on daily, weekly, and monthly plans.
               </p>
               <a
-                href={unlimitedWa}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/book?mode=self"
                 className="svc-btn-white"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/book?mode=self');
+                }}
               >
                 <span>BOOK NOW</span>
                 <ArrowRight size={15} />
@@ -63,14 +66,55 @@ export const ServicesSection: React.FC = () => {
                 doorstep delivery with fast KYC and clear return terms.
               </p>
               <a
-                href={hubWa}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/book?mode=self"
                 className="svc-link-dark"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/book?mode=self');
+                }}
               >
                 <span>BOOK NOW</span>
                 <ArrowRight size={15} />
               </a>
+            </div>
+          </article>
+
+          <article className="svc-card svc-card-light">
+            <div className="svc-card-media">
+              <img
+                src="/images/hero-emerald-split.jpg"
+                alt="Chauffeur-driven car rental with professional driver in Hyderabad"
+                loading="lazy"
+              />
+            </div>
+            <div className="svc-card-body">
+              <h3>Cars with Driver</h3>
+              <p>
+                Hire verified, uniformed professional drivers for Hyderabad city travel, RGIA
+                airport transfers, weekend outstation trips, and wedding guest hospitality.
+              </p>
+              <div className="svc-card-actions-pair">
+                <a
+                  href="/book?mode=driver"
+                  className="svc-link-dark"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/book?mode=driver');
+                  }}
+                >
+                  <span>BOOK NOW</span>
+                  <ArrowRight size={15} />
+                </a>
+                <a
+                  href={driverWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="svc-wa-link"
+                >
+                  <MessageCircle size={14} />
+                  <span>WhatsApp Enquiry</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>

@@ -39,6 +39,11 @@ export interface SaveAdminCarInput {
   price_monthly: number;
   min_price_daily: number;
   available: boolean;
+  self_drive_available: boolean;
+  driver_available: boolean;
+  driver_price_daily: number | null;
+  driver_price_weekly: number | null;
+  driver_price_monthly: number | null;
   sort_order: number;
   image_url: string;
   gallery_urls: string[];
@@ -106,6 +111,20 @@ export async function saveAdminCar(input: SaveAdminCarInput): Promise<AdminCarRe
   if (input.min_price_daily <= 0 || input.min_price_daily > input.price_daily) {
     throw new Error('Minimum daily floor price must be greater than 0 and no higher than the daily price.');
   }
+  if (!input.self_drive_available && !input.driver_available) {
+    throw new Error('Enable at least one option: Self-drive available or Driver available.');
+  }
+  if (input.driver_available) {
+    if (!input.driver_price_daily || input.driver_price_daily <= 0) {
+      throw new Error('Driver daily rate is required and must be greater than ₹0 when driver option is enabled.');
+    }
+    if (input.driver_price_weekly !== null && input.driver_price_weekly <= 0) {
+      throw new Error('Driver weekly rate must be greater than ₹0 when provided.');
+    }
+    if (input.driver_price_monthly !== null && input.driver_price_monthly <= 0) {
+      throw new Error('Driver monthly rate must be greater than ₹0 when provided.');
+    }
+  }
 
   const carId = input.existingId ?? cleanSlug;
   const payload = {
@@ -126,6 +145,20 @@ export async function saveAdminCar(input: SaveAdminCarInput): Promise<AdminCarRe
     price_weekly: Math.max(1, Math.round(input.price_weekly)),
     price_monthly: Math.max(1, Math.round(input.price_monthly)),
     available: input.available,
+    self_drive_available: input.self_drive_available,
+    driver_available: input.driver_available,
+    driver_price_daily:
+      input.driver_available && input.driver_price_daily
+        ? Math.round(input.driver_price_daily)
+        : null,
+    driver_price_weekly:
+      input.driver_available && input.driver_price_weekly
+        ? Math.round(input.driver_price_weekly)
+        : null,
+    driver_price_monthly:
+      input.driver_available && input.driver_price_monthly
+        ? Math.round(input.driver_price_monthly)
+        : null,
     sort_order: Math.round(input.sort_order),
     image_url: input.image_url.trim(),
     gallery_urls: input.gallery_urls.filter(Boolean),

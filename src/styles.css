@@ -437,6 +437,7 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 30% 75%;
 }
 
 .about-modern-badge {
@@ -603,8 +604,8 @@ select {
 
 .svc-ref-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .svc-card {
@@ -1257,6 +1258,7 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 26%;
 }
 
 .gallery-masonry-item.gm-tall {
@@ -1517,8 +1519,11 @@ select {
 
 .fb-field input,
 .fb-field select {
+  box-sizing: border-box;
   width: 100%;
-  height: 43px;
+  max-width: 100%;
+  height: 48px;
+  min-height: 48px;
   padding: 0 14px;
   border-radius: 10px;
   border: 0;
@@ -1526,9 +1531,27 @@ select {
   color: #0e1b17;
   font-size: 0.88rem;
   font-weight: 600;
+  line-height: 48px;
   outline: none;
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.fb-field select {
+  appearance: auto;
+  -webkit-appearance: menulist;
+  padding: 0 12px 0 14px;
+  background-color: #ffffff;
+  background-image: none;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .fb-field input,
+  .fb-field select {
+    font-size: 0.81rem;
+  }
 }
 
 .fb-prefill-chip {
@@ -2496,6 +2519,7 @@ select {
     height: 58px;
   }
 
+  .nav-list-pill,
   .nav-book-pill {
     display: none;
   }
@@ -3406,34 +3430,42 @@ select {
 
 .coupon-input-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
+  align-items: stretch;
 }
 
 .coupon-input-row input {
+  box-sizing: border-box;
   width: 100%;
-  height: 41px;
-  padding: 0 12px;
-  border-radius: 9px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
   border: 0;
   background: #ffffff;
   color: #0e1b17;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
   outline: none;
 }
 
 .coupon-apply-btn {
-  height: 41px;
-  padding: 0 16px;
-  border-radius: 9px;
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
   border: 0;
   background: var(--jr-gold);
   color: #082920;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .coupon-apply-btn.secondary {
@@ -4964,5 +4996,579 @@ select {
   .admin-photo-tap-btn {
     flex: 1 1 0;
     height: 36px;
+  }
+}
+
+/* =========================================
+   Navbar Outline Pill & Drawer Actions
+========================================= */
+.nav-list-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(235, 208, 140, 0.72);
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-list-pill:hover {
+  border-color: var(--jr-gold);
+  background: rgba(200, 155, 60, 0.16);
+  color: #f5d16c;
+}
+
+.mobile-drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.mobile-drawer-outline-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--jr-gold);
+  color: #ebd08c;
+  font-weight: 800;
+}
+
+/* =========================================
+   Services 3rd Card Pair & Driver Pills
+========================================= */
+.svc-card-actions-pair {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.svc-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0d3b2e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.car-driver-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(13, 59, 46, 0.1);
+  color: var(--jr-emerald);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.car-mode-selector {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 9999px;
+  background: #f0f5f2;
+  border: 1px solid #d5e2dc;
+  margin: 0 0 18px;
+}
+
+.car-mode-pill {
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 0;
+  background-color: transparent;
+  color: #2f473e;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.car-mode-pill:not(.active):hover {
+  background-color: rgba(13, 59, 46, 0.08);
+  color: #0e1b17;
+}
+
+.car-mode-pill.active {
+  background-color: var(--jr-emerald-dark);
+  color: #f5d16c;
+}
+
+.car-driver-mode-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fbf7eb;
+  border: 1px solid rgba(200, 155, 60, 0.45);
+  color: #6b490c;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================
+   Book Page (/book) & Short Home Contact Section
+========================================= */
+.book-page-main {
+  padding: 36px 0 76px;
+  background: var(--jr-ivory-warm);
+  min-height: calc(100vh - 140px);
+}
+
+.book-page-topbar {
+  margin-bottom: 18px;
+}
+
+.book-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.book-mode-switch-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.book-mode-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ebd08c;
+}
+
+.booking-mode-toggle {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(235, 208, 140, 0.35);
+  max-width: 320px;
+}
+
+.booking-mode-btn {
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #e2ebe7;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.booking-mode-btn.active {
+  background: var(--jr-gold);
+  color: #082920;
+}
+
+.booking-mode-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.fb-driver-note-box {
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(235, 208, 140, 0.35);
+  color: #f7e3a1;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+}
+
+.book-confirmation-box {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 209, 108, 0.45);
+}
+
+.book-confirm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.book-confirm-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.book-confirm-head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #ebd08c;
+  font-weight: 700;
+}
+
+.book-confirm-note {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: #e4efea;
+  line-height: 1.55;
+}
+
+.book-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-secondary-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(235, 208, 140, 0.55);
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.book-home-link {
+  text-align: center;
+  color: #ebd08c;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-top: 4px;
+  text-decoration: underline;
+}
+
+.book-side-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.book-side-card {
+  background: #ffffff;
+  border: 1px solid #e1eae5;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 28px rgba(14, 27, 23, 0.05);
+}
+
+.book-side-photo {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 165px;
+  background: #f2f6f4;
+  margin-bottom: 14px;
+}
+
+.book-side-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-side-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--jr-gold);
+  margin-bottom: 4px;
+}
+
+.book-side-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: #0e1b17;
+}
+
+.book-side-specs {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.book-side-rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #e8efeb;
+  font-size: 0.88rem;
+}
+
+.book-side-rate-row strong {
+  color: var(--jr-emerald);
+  font-size: 1.05rem;
+}
+
+.book-side-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-side-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #2f443d;
+}
+
+.book-side-list li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--jr-emerald);
+}
+
+.contact-short-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.contact-short-card {
+  background: #ffffff;
+  border: 1px solid #e2eae6;
+  border-radius: 22px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 32px rgba(14, 27, 23, 0.05);
+}
+
+.contact-short-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 22px 0 26px;
+}
+
+.contact-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-detail-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--jr-emerald);
+}
+
+.contact-detail-row strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #0e1b17;
+  margin-bottom: 2px;
+}
+
+.contact-detail-row p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.contact-phone-link {
+  color: var(--jr-emerald);
+  font-weight: 800;
+}
+
+.contact-short-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-book-btn {
+  width: auto;
+  min-width: 170px;
+}
+
+/* =========================================
+   Admin Driver Pricing & Badge
+========================================= */
+.admin-driver-chip {
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-toggles-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-driver-pricing-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fbf8ee;
+  border: 1px solid rgba(200, 155, 60, 0.45);
+}
+
+.admin-driver-panel-title {
+  display: block;
+  font-size: 0.82rem;
+  color: #0d3b2e;
+  margin-bottom: 10px;
+}
+
+.admin-form-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* =========================================
+   Meet the Founders Section
+========================================= */
+.founders-section {
+  background: var(--jr-ivory-warm);
+  padding: 74px 0 84px;
+  border-top: 1px solid #e5ece8;
+}
+
+.founders-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 42px;
+}
+
+.founders-heading {
+  margin: 8px 0 10px;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #0e1b17;
+}
+
+.founders-subtitle {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 290px));
+  justify-content: center;
+  gap: 32px;
+}
+
+.founder-card {
+  background: #ffffff;
+  border: 1px solid #e2eae6;
+  border-radius: 22px;
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 14px 30px rgba(14, 27, 23, 0.05);
+}
+
+.founder-avatar-ring {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 3px solid var(--jr-gold);
+  padding: 3px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(13, 59, 46, 0.14);
+  margin-bottom: 18px;
+}
+
+.founder-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.founder-name {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0e1b17;
+}
+
+.founder-role {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 960px) {
+  .svc-ref-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-list-pill,
+  .nav-book-pill {
+    display: none;
+  }
+
+  .book-page-layout,
+  .contact-short-grid,
+  .svc-ref-grid,
+  .founders-grid,
+  .admin-form-grid.three {
+    grid-template-columns: 1fr;
+  }
+
+  .founders-grid {
+    gap: 20px;
+  }
+
+  .founder-avatar-ring {
+    width: 130px;
+    height: 130px;
+  }
+
+  .contact-short-card {
+    padding: 24px 20px;
+  }
+
+  .contact-book-btn {
+    width: 100%;
   }
 }

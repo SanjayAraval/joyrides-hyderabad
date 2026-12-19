@@ -56,16 +56,31 @@ async function runAnonChecks(runId: number, markerPhone: string, markerTag: stri
   const ownerPhotoPath = `${randomUUID()}/rls-check-${runId}.png`;
   const dummyUuid = '00000000-0000-0000-0000-000000000000';
 
-  // 1. Can read all public cars (verify real full fleet count, no artificial limit) and active discounts
+  // 1. Can read all public cars (verify real full fleet count & driver fields, no hidden rows) and active discounts
   const { data: carsData, error: carsErr } = await anonClient
     .from('cars')
-    .select('id, slug, name, price_daily')
+    .select(
+      'id, slug, name, price_daily, available, self_drive_available, driver_available, driver_price_daily, driver_price_weekly, driver_price_monthly'
+    )
     .order('sort_order', { ascending: true });
 
+  const hasDriverCols =
+    Array.isArray(carsData) &&
+    carsData.length > 0 &&
+    typeof carsData[0].driver_available === 'boolean' &&
+    typeof carsData[0].self_drive_available === 'boolean' &&
+    'driver_price_daily' in carsData[0] &&
+    'driver_price_weekly' in carsData[0] &&
+    'driver_price_monthly' in carsData[0];
+
+  const hiddenTempoLeaked = (carsData ?? []).some((c) => !c.available || c.slug === 'tempo-traveller');
+
   record(
-    '[Anon] Read all public cars (no artificial limit)',
-    !carsErr && Array.isArray(carsData) && carsData.length >= 16,
-    carsErr ? carsErr.message : `Returned ${carsData?.length ?? 0} row(s)`
+    '[Anon] Read all public cars with driver fields (hidden excluded)',
+    !carsErr && Array.isArray(carsData) && carsData.length >= 16 && hasDriverCols && !hiddenTempoLeaked,
+    carsErr
+      ? carsErr.message
+      : `Returned ${carsData?.length ?? 0} row(s), driver fields=${hasDriverCols}, hidden leaked=${hiddenTempoLeaked}`
   );
 
   // Verify public Auth sign-ups are disabled (disable_signup = true)
@@ -536,6 +551,21 @@ async function runNonAdminUserChecks(
       carsUpdErr ? carsUpdErr.message : `Updated ${carsUpd?.length ?? 0} row(s)`
     );
 
+    const { data: driverColsUpd, error: driverColsUpdErr } = await nonAdminClient
+      .from('cars')
+      .update({
+        driver_available: true,
+        driver_price_daily: 999,
+        self_drive_available: false,
+      })
+      .eq('id', sampleCarId)
+      .select();
+    record(
+      '[Non-Admin] Block UPDATE on cars driver fields',
+      isBlocked(driverColsUpdErr, driverColsUpd),
+      driverColsUpdErr ? driverColsUpdErr.message : `Updated ${driverColsUpd?.length ?? 0} row(s)`
+    );
+
     const { data: carsDel, error: carsDelErr } = await nonAdminClient
       .from('cars')
       .delete()
@@ -902,10 +932,12 @@ async function runAdminUserChecks(runId: number, sampleCarId: string, markerTag:
     }
   }
 
-  // Admin can update a car and revert the change cleanly
+  // Admin can update a car (including driver fields) and revert the change cleanly
   const { data: origCar, error: origErr } = await adminAuthClient
     .from('cars')
-    .select('id, tagline')
+    .select(
+      'id, tagline, driver_available, driver_price_daily, driver_price_weekly, driver_price_monthly, self_drive_available'
+    )
     .eq('id', sampleCarId)
     .single();
 
@@ -922,27 +954,45 @@ async function runAdminUserChecks(runId: number, sampleCarId: string, markerTag:
   try {
     const { data: updatedCar, error: updErr } = await adminAuthClient
       .from('cars')
-      .update({ tagline: tempTagline })
+      .update({
+        tagline: tempTagline,
+        driver_available: true,
+        driver_price_daily: 2599,
+        driver_price_weekly: 2299,
+        driver_price_monthly: 1999,
+        self_drive_available: origCar.self_drive_available,
+      })
       .eq('id', sampleCarId)
-      .select('id, tagline')
+      .select('id, tagline, driver_available, driver_price_daily, driver_price_weekly, driver_price_monthly')
       .single();
 
-    const updatedOk = !updErr && updatedCar?.tagline === tempTagline;
+    const updatedOk =
+      !updErr &&
+      updatedCar?.tagline === tempTagline &&
+      updatedCar?.driver_available === true &&
+      updatedCar?.driver_price_daily === 2599;
     record(
-      '[Admin] Allow UPDATE on cars',
+      '[Admin] Allow UPDATE on cars & driver fields',
       updatedOk,
-      updErr ? updErr.message : `Updated tagline on ${sampleCarId}`
+      updErr ? updErr.message : `Updated tagline & driver fields on ${sampleCarId}`
     );
   } finally {
     const { error: revertErr } = await adminAuthClient
       .from('cars')
-      .update({ tagline: origCar.tagline })
+      .update({
+        tagline: origCar.tagline,
+        driver_available: origCar.driver_available,
+        driver_price_daily: origCar.driver_price_daily,
+        driver_price_weekly: origCar.driver_price_weekly,
+        driver_price_monthly: origCar.driver_price_monthly,
+        self_drive_available: origCar.self_drive_available,
+      })
       .eq('id', sampleCarId);
 
     record(
-      '[Admin] Revert car update',
+      '[Admin] Revert car & driver field updates',
       !revertErr,
-      revertErr ? revertErr.message : `Reverted tagline on ${sampleCarId}`
+      revertErr ? revertErr.message : `Reverted ${sampleCarId}`
     );
   }
 

@@ -1,6 +1,6 @@
 import {
+  AVAILABLE_FALLBACK_CARS,
   CarItem,
-  FLEET_CARS,
   FLEET_CATEGORIES,
   FleetCategory,
   getCarBySlug as getLocalCarBySlug,
@@ -56,6 +56,17 @@ function mapCarRowToCarItem(row: CarRow): CarItem {
       weekly: row.price_weekly,
       monthly: row.price_monthly,
     },
+    available: row.available,
+    selfDriveAvailable: row.self_drive_available ?? local?.selfDriveAvailable ?? true,
+    driverAvailable: row.driver_available ?? local?.driverAvailable ?? false,
+    driverPrices:
+      (row.driver_available ?? false) && row.driver_price_daily
+        ? {
+            daily: row.driver_price_daily,
+            weekly: row.driver_price_weekly ?? null,
+            monthly: row.driver_price_monthly ?? null,
+          }
+        : local?.driverPrices,
     image: row.image_url || local?.image || '',
     gallery,
     specDetails: {
@@ -73,7 +84,7 @@ function mapCarRowToCarItem(row: CarRow): CarItem {
 
 export async function getCars(): Promise<CarItem[]> {
   if (!isSupabaseConfigured || !supabase) {
-    return FLEET_CARS;
+    return AVAILABLE_FALLBACK_CARS;
   }
 
   try {
@@ -87,13 +98,13 @@ export async function getCars(): Promise<CarItem[]> {
       if (error) {
         console.warn('[supabase] getCars failed, falling back to fleetData.ts:', error.message);
       }
-      return FLEET_CARS;
+      return AVAILABLE_FALLBACK_CARS;
     }
 
     return data.map(mapCarRowToCarItem);
   } catch (err) {
     console.warn('[supabase] getCars error, falling back to fleetData.ts:', err);
-    return FLEET_CARS;
+    return AVAILABLE_FALLBACK_CARS;
   }
 }
 

@@ -3,9 +3,10 @@ import { ArrowUpRight, Star, Zap } from 'lucide-react';
 
 interface HeroSectionProps {
   onScrollTo: (hash: string) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollTo }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollTo, onNavigate }) => {
   return (
     <section id="hero" className="hero-custom-split-section">
       <img
@@ -30,11 +31,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollTo }) => {
           </h1>
           <div className="hero-accent-bar" aria-hidden="true" />
 
-          <p className="hero-lead-copy">
-            Starting from <strong>₹1,499/day</strong> with unlimited kilometers. Hourly, daily,
-            weekly &amp; monthly plans from Nizampet-Miyapur Road.
-          </p>
-
           <div className="hero-cta-row">
             <a
               href="#fleet"
@@ -48,15 +44,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollTo }) => {
               <ArrowUpRight size={18} strokeWidth={2.3} />
             </a>
             <a
-              href="#contact"
+              href="/book"
               className="hero-btn-secondary"
               onClick={(e) => {
                 e.preventDefault();
-                onScrollTo('#contact');
+                onNavigate('/book');
               }}
             >
               <Zap size={16} strokeWidth={2.2} />
-              <span>Instant Booking</span>
+              <span>Book Now</span>
             </a>
           </div>
         </div>
