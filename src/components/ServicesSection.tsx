@@ -8,7 +8,7 @@ interface ServicesSectionProps {
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) => {
   const driverWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hello Joyrides Hyderabad, I would like to enquire about a car with a professional driver for city, airport, outstation, or wedding travel.'
+    'Hello Joy Rides Hyderabad, I would like to enquire about a car with a professional driver for city, airport, outstation, or wedding travel.'
   )}`;
 
   return (
@@ -27,7 +27,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
             <div className="svc-card-media">
               <img
                 src="/images/service-handover-emerald.jpg"
-                alt="Unlimited kilometer self-drive key handover at Joyrides Hyderabad"
+                alt="Unlimited kilometer self-drive key handover at Joy Rides Hyderabad"
                 loading="lazy"
               />
             </div>

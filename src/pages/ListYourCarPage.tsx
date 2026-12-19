@@ -50,7 +50,7 @@ const normalizeIndianMobile = (raw: string): string | null => {
 
 const buildApplicationWhatsAppUrl = (summary: SubmittedApplicationSummary): string => {
   const lines = [
-    `Hello Joyrides Hyderabad, I just submitted an owner application to list my car:`,
+    `Hello Joy Rides Hyderabad, I just submitted an owner application to list my car:`,
     `Application ID: ${summary.applicationId}`,
     `Owner Name: ${summary.ownerName}`,
     `Car Model: ${summary.carModel}`,
@@ -84,7 +84,7 @@ export const ListYourCarPage: React.FC<ListYourCarPageProps> = ({ onNavigate }) 
   const [submitted, setSubmitted] = useState<SubmittedApplicationSummary | null>(null);
 
   useEffect(() => {
-    document.title = 'List Your Car | Joyrides Self-Drive Car Rentals Hyderabad';
+    document.title = 'List Your Car | Joy Rides Self-Drive Car Rentals Hyderabad';
   }, []);
 
   useEffect(() => {
@@ -290,7 +290,7 @@ export const ListYourCarPage: React.FC<ListYourCarPageProps> = ({ onNavigate }) 
         <div className="list-car-shell">
           <div className="list-car-intro">
             <span className="eyebrow-pill eyebrow-light">OWNER PARTNER PROGRAM</span>
-            <h1>List Your Car with Joyrides Hyderabad</h1>
+            <h1>List Your Car with Joy Rides Hyderabad</h1>
             <p>
               Share your vehicle details and up to 5 exterior/interior photos below. Our Nizampet
               operations desk reviews every application and coordinates inspection directly on
@@ -346,7 +346,7 @@ export const ListYourCarPage: React.FC<ListYourCarPageProps> = ({ onNavigate }) 
 
                 <p className="owner-wa-photo-note">
                   Photos cannot be attached directly to WhatsApp links—our team will review your
-                  uploaded car photos in the Joyrides admin panel.
+                  uploaded car photos in the Joy Rides admin panel.
                 </p>
 
                 <div className="offer-success-actions">

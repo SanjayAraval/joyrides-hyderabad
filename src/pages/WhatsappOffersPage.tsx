@@ -28,7 +28,7 @@ export const WhatsappOffersPage: React.FC<WhatsappOffersPageProps> = ({ onNaviga
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    document.title = 'WhatsApp Offers Opt-In | Joyrides Self-Drive Car Rentals Hyderabad';
+    document.title = 'WhatsApp Offers Opt-In | Joy Rides Self-Drive Car Rentals Hyderabad';
   }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -106,7 +106,7 @@ export const WhatsappOffersPage: React.FC<WhatsappOffersPageProps> = ({ onNaviga
         <div className="contact-optin-shell">
           <div className="list-car-intro">
             <span className="eyebrow-pill eyebrow-light">WHATSAPP OFFERS</span>
-            <h1>Get Joyrides Deals &amp; Coupon Alerts on WhatsApp</h1>
+            <h1>Get Joy Rides Deals &amp; Coupon Alerts on WhatsApp</h1>
             <p>
               Opt in to receive seasonal self-drive discounts, weekend rate drops, and fleet
               availability updates from our Nizampet desk. No spam — opt out at any time.

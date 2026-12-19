@@ -12,7 +12,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'navbar', classN
     <img
       src="/images/logo.webp"
       srcSet="/images/logo.webp 1x, /images/logo@2x.webp 2x"
-      alt="Joyrides - Self drive cars, tours & travels"
+      alt="Joy Rides - Self drive cars, tours & travels"
       width={640}
       height={319}
       decoding="async"

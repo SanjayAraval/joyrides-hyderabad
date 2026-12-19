@@ -50,20 +50,20 @@ const buildOwnerWhatsAppUrl = (
   let body = '';
   if (mode === 'approve') {
     body = [
-      `Hi ${app.owner_name}, thank you for applying to list your ${app.car_model} (${app.year}) with Joyrides Self-Drive Car Rentals (Hyderabad).`,
+      `Hi ${app.owner_name}, thank you for applying to list your ${app.car_model} (${app.year}) with Joy Rides Self-Drive Car Rentals (Hyderabad).`,
       `Your owner application (Ref: ${app.id}) is APPROVED for inspection.`,
       `Expected daily rate noted: ${formatINR(app.expected_price)}/day.`,
       `Please reply with your preferred time to bring the car to our Nizampet hub with RC, Insurance, PUC & ID for physical verification.`,
     ].join('\n');
   } else if (mode === 'reject') {
     body = [
-      `Hi ${app.owner_name}, thank you for applying to list your ${app.car_model} (${app.year}) with Joyrides Hyderabad (Ref: ${app.id}).`,
+      `Hi ${app.owner_name}, thank you for applying to list your ${app.car_model} (${app.year}) with Joy Rides Hyderabad (Ref: ${app.id}).`,
       `We are unable to onboard this vehicle into our fleet at this time. Thank you for reaching out to us.`,
     ].join('\n');
   } else {
     body =
       customMessage.trim() ||
-      `Hi ${app.owner_name}, regarding your ${app.car_model} (${app.year}) owner application with Joyrides Hyderabad (Ref: ${app.id}), could you confirm availability for a quick call?`;
+      `Hi ${app.owner_name}, regarding your ${app.car_model} (${app.year}) owner application with Joy Rides Hyderabad (Ref: ${app.id}), could you confirm availability for a quick call?`;
   }
 
   return `https://wa.me/91${phone10}?text=${encodeURIComponent(body)}`;

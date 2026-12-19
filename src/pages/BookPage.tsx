@@ -100,7 +100,7 @@ export const BookPage: React.FC<BookPageProps> = ({
   } | null>(null);
 
   useEffect(() => {
-    document.title = 'Book Your Car | Joyrides Car Rentals Hyderabad';
+    document.title = 'Book Your Car | Joy Rides Car Rentals Hyderabad';
   }, []);
 
   // Hydrate initial selection from ?car=slug&plan=daily|weekly|monthly&mode=self|driver
@@ -283,7 +283,7 @@ export const BookPage: React.FC<BookPageProps> = ({
 
     const modeLabel = effectiveMode === 'driver' ? 'With driver' : 'Self-drive';
     const lines = [
-      `Hello Joyrides Car Rentals (Nizampet), I would like to book (${modeLabel}):`,
+      `Hello Joy Rides Car Rentals (Nizampet), I would like to book (${modeLabel}):`,
       `Booking Type: ${modeLabel}`,
       `Name: ${trimmedName}`,
       `Phone: ${trimmedPhone}`,
@@ -346,7 +346,7 @@ export const BookPage: React.FC<BookPageProps> = ({
               <span className="fb-badge">24/7 INSTANT BOOKING</span>
             </div>
             <h1 className="fb-title">
-              Reserve Your <span className="fb-title-gold">Joyrides</span> Vehicle
+              Reserve Your <span className="fb-title-gold">Joy Rides</span> Vehicle
             </h1>
             <p className="fb-subtitle">
               Choose self-drive or with-driver service. Send your booking details on WhatsApp for

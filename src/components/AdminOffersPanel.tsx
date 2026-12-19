@@ -53,14 +53,14 @@ const buildCustomerWhatsAppUrl = (
   let body = '';
   if (mode === 'accept') {
     body = [
-      `Hi ${offer.name}, thank you for contacting Joyrides Self-Drive Car Rentals (Hyderabad).`,
+      `Hi ${offer.name}, thank you for contacting Joy Rides Self-Drive Car Rentals (Hyderabad).`,
       `Your offer of ${formatINR(offer.offered_price)}/day for ${offer.car_name} (${datesText}) is ACCEPTED!`,
       `Offer Ref: ${offer.id}`,
       `Please share your Driving License & Aadhaar copy here to confirm pickup at our Nizampet hub.`,
     ].join('\n');
   } else if (mode === 'reject') {
     body = [
-      `Hi ${offer.name}, thank you for your interest in ${offer.car_name} with Joyrides Hyderabad (${datesText}).`,
+      `Hi ${offer.name}, thank you for your interest in ${offer.car_name} with Joy Rides Hyderabad (${datesText}).`,
       `We are unable to accept ${formatINR(offer.offered_price)}/day for these dates (Offer Ref: ${offer.id}).`,
       `Our best available daily rate is ${formatINR(listed)}/day with unlimited kilometers. Let us know if you would like to proceed.`,
     ].join('\n');

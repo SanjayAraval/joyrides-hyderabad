@@ -17,7 +17,7 @@ export const FloatingWhatsApp: React.FC = () => {
   return (
     <a
       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        'Hello Joyrides Hyderabad, I want to book an Unlimited-Km self-drive car.'
+        'Hello Joy Rides Hyderabad, I want to book an Unlimited-Km self-drive car.'
       )}`}
       target="_blank"
       rel="noopener noreferrer"

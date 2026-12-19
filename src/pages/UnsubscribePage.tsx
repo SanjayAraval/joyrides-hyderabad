@@ -26,7 +26,7 @@ export const UnsubscribePage: React.FC<UnsubscribePageProps> = ({ onNavigate }) 
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'Unsubscribe from WhatsApp Updates | Joyrides Hyderabad';
+    document.title = 'Unsubscribe from WhatsApp Updates | Joy Rides Hyderabad';
   }, []);
 
   const handleContinueToConfirm = (e: React.FormEvent<HTMLFormElement>) => {
@@ -102,7 +102,7 @@ export const UnsubscribePage: React.FC<UnsubscribePageProps> = ({ onNavigate }) 
             <span className="eyebrow-pill eyebrow-light">OPT OUT</span>
             <h1>Unsubscribe from WhatsApp Offers</h1>
             <p>
-              Enter your 10-digit mobile number to request removal from Joyrides promotional
+              Enter your 10-digit mobile number to request removal from Joy Rides promotional
               WhatsApp messages. To prevent someone else from unsubscribing your number without
               your knowledge, requests enter a confirmation queue for our team (or reply{' '}
               <strong>STOP</strong> directly from your WhatsApp number).
@@ -160,7 +160,7 @@ export const UnsubscribePage: React.FC<UnsubscribePageProps> = ({ onNavigate }) 
                   <div>
                     <h2>Confirm opt-out request for +91 {phone}?</h2>
                     <p>
-                      Confirming sets an <code>optout_requested</code> flag so the Joyrides team can
+                      Confirming sets an <code>optout_requested</code> flag so the Joy Rides team can
                       verify and mark your number as opted out. This prevents third parties from
                       silently altering someone else&apos;s preferences without review.
                     </p>

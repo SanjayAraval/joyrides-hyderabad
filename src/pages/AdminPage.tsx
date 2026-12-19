@@ -189,7 +189,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
 
   // Add noindex meta tag while /admin is active
   useEffect(() => {
-    document.title = 'Admin Portal | Joyrides Hyderabad';
+    document.title = 'Admin Portal | Joy Rides Hyderabad';
     let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     const createdMeta = !robotsMeta;
     const prevContent = robotsMeta?.getAttribute('content') ?? null;
@@ -561,7 +561,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
             </div>
             <div className="admin-login-badge">
               <Lock size={15} />
-              <span>JOYRIDES FLEET ADMIN</span>
+              <span>JOY RIDES FLEET ADMIN</span>
             </div>
             <h1>Admin Sign In</h1>
             <p className="admin-muted">
@@ -637,7 +637,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
               <ShieldCheck size={14} />
               <span>FLEET MANAGEMENT • {adminEmail}</span>
             </div>
-            <h1 className="admin-heading">Joyrides Fleet Admin</h1>
+            <h1 className="admin-heading">Joy Rides Fleet Admin</h1>
           </div>
 
           <div className="admin-topbar-actions">

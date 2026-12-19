@@ -109,7 +109,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-kwid-v2.webp', alt: 'Renault Kwid front three-quarter studio view' },
       { src: '/images/customer-delivery-2.webp', alt: 'Renault Kwid customer handover in Nizampet' },
-      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joyrides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -134,7 +134,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-spresso-v2.webp', alt: 'Maruti S-Presso front three-quarter view' },
       { src: '/images/customer-delivery-2.webp', alt: 'Maruti S-Presso self-drive pickup in Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: 'Joyrides executive handing keys to customer' },
+      { src: '/images/service-handover-emerald.jpg', alt: 'Joy Rides executive handing keys to customer' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -159,7 +159,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-swift.webp', alt: 'Maruti Swift red studio view' },
       { src: '/images/customer-delivery-6.webp', alt: 'Maruti Swift self-drive customer delivery' },
-      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joyrides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -184,7 +184,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-baleno-v2.webp', alt: 'Maruti Baleno blue studio view' },
       { src: '/images/customer-delivery-1.webp', alt: 'Premium hatchback handover in Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: 'Joyrides executive handing keys to customer' },
+      { src: '/images/service-handover-emerald.jpg', alt: 'Joy Rides executive handing keys to customer' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -209,7 +209,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-i20.webp', alt: 'Hyundai i20 front three-quarter view' },
       { src: '/images/customer-delivery-4.webp', alt: '24/7 evening car handover in Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: 'Joyrides executive handing keys to customer' },
+      { src: '/images/service-handover-emerald.jpg', alt: 'Joy Rides executive handing keys to customer' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -233,8 +233,8 @@ export const FLEET_CARS: CarItem[] = [
     image: '/images/fleet-glanza-v2.webp',
     gallery: [
       { src: '/images/fleet-glanza-v2.webp', alt: 'Toyota Glanza front three-quarter view' },
-      { src: '/images/customer-delivery-1.webp', alt: 'White car handover at Joyrides Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joyrides Hyderabad' },
+      { src: '/images/customer-delivery-1.webp', alt: 'White car handover at Joy Rides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -259,7 +259,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-punch-v2.webp', alt: 'Tata Punch blue studio view' },
       { src: '/images/customer-delivery-3.webp', alt: 'Compact SUV handover in Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: 'Joyrides executive handing keys to customer' },
+      { src: '/images/service-handover-emerald.jpg', alt: 'Joy Rides executive handing keys to customer' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -283,8 +283,8 @@ export const FLEET_CARS: CarItem[] = [
     image: '/images/fleet-nexon.webp',
     gallery: [
       { src: '/images/fleet-nexon.webp', alt: 'Tata Nexon compact SUV studio view' },
-      { src: '/images/customer-delivery-4.webp', alt: 'SUV handover at Joyrides Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joyrides Hyderabad' },
+      { src: '/images/customer-delivery-4.webp', alt: 'SUV handover at Joy Rides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -309,7 +309,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-seltos.webp', alt: 'Kia Seltos SUV front three-quarter view' },
       { src: '/images/service-handover-emerald.jpg', alt: 'Executive SUV key handover in Hyderabad' },
-      { src: '/images/customer-delivery-4.webp', alt: '24/7 SUV pickup at Joyrides Hyderabad' },
+      { src: '/images/customer-delivery-4.webp', alt: '24/7 SUV pickup at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '5 Seater',
@@ -333,7 +333,7 @@ export const FLEET_CARS: CarItem[] = [
     image: '/images/fleet-creta.webp',
     gallery: [
       { src: '/images/fleet-creta.webp', alt: 'Hyundai Creta SUV studio view' },
-      { src: '/images/service-handover-emerald.jpg', alt: 'Hyundai Creta key handover at Joyrides' },
+      { src: '/images/service-handover-emerald.jpg', alt: 'Hyundai Creta key handover at Joy Rides' },
       { src: '/images/customer-delivery-3.webp', alt: 'Customer picking up SUV in Hyderabad' },
     ],
     specDetails: {
@@ -358,8 +358,8 @@ export const FLEET_CARS: CarItem[] = [
     image: '/images/fleet-thar.webp',
     gallery: [
       { src: '/images/fleet-thar.webp', alt: 'Mahindra Thar studio view' },
-      { src: '/images/customer-delivery-5.webp', alt: 'Mahindra Thar customer handover at Joyrides' },
-      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joyrides Hyderabad' },
+      { src: '/images/customer-delivery-5.webp', alt: 'Mahindra Thar customer handover at Joy Rides' },
+      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '4 Seater',
@@ -383,8 +383,8 @@ export const FLEET_CARS: CarItem[] = [
     image: '/images/fleet-ertiga.webp',
     gallery: [
       { src: '/images/fleet-ertiga.webp', alt: 'Maruti Ertiga 7-seater studio view' },
-      { src: '/images/customer-delivery-3.webp', alt: '7-seater family pickup at Joyrides Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: 'Joyrides executive handing keys to customer' },
+      { src: '/images/customer-delivery-3.webp', alt: '7-seater family pickup at Joy Rides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: 'Joy Rides executive handing keys to customer' },
     ],
     specDetails: {
       seats: '7 Seater',
@@ -409,7 +409,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-xl6.webp', alt: 'Maruti XL6 studio view' },
       { src: '/images/customer-delivery-3.webp', alt: 'Maruti XL6 customer delivery in Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joyrides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '6 Captain Seats',
@@ -434,7 +434,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-xuv700.webp', alt: 'Mahindra XUV700 studio view' },
       { src: '/images/service-handover-emerald.jpg', alt: 'Mahindra XUV700 key handover in Hyderabad' },
-      { src: '/images/customer-delivery-5.webp', alt: 'SUV delivery at Joyrides Hyderabad' },
+      { src: '/images/customer-delivery-5.webp', alt: 'SUV delivery at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '7 Seater',
@@ -459,7 +459,7 @@ export const FLEET_CARS: CarItem[] = [
     gallery: [
       { src: '/images/fleet-carens.webp', alt: 'Kia Carens 7-seater studio view' },
       { src: '/images/customer-delivery-3.webp', alt: 'Kia Carens customer handover in Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joyrides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: '24/7 key handover at Joy Rides Hyderabad' },
     ],
     specDetails: {
       seats: '7 Seater',
@@ -483,8 +483,8 @@ export const FLEET_CARS: CarItem[] = [
     image: '/images/fleet-innova.webp',
     gallery: [
       { src: '/images/fleet-innova.webp', alt: 'Toyota Innova Crysta studio view' },
-      { src: '/images/customer-delivery-3.webp', alt: '7-seater handover at Joyrides Hyderabad' },
-      { src: '/images/service-handover-emerald.jpg', alt: 'Joyrides executive handing keys to customer' },
+      { src: '/images/customer-delivery-3.webp', alt: '7-seater handover at Joy Rides Hyderabad' },
+      { src: '/images/service-handover-emerald.jpg', alt: 'Joy Rides executive handing keys to customer' },
     ],
     specDetails: {
       seats: '7 Seater',
@@ -518,7 +518,7 @@ export const FLEET_CARS: CarItem[] = [
       },
       {
         src: '/images/service-handover-emerald.jpg',
-        alt: 'Joyrides Hyderabad fleet inspection and customer support team',
+        alt: 'Joy Rides Hyderabad fleet inspection and customer support team',
       },
     ],
     specDetails: {
@@ -649,7 +649,7 @@ export interface GalleryItem {
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     image: '/images/gallery-1.webp',
-    alt: 'Customer picking up red hatchback at Joyrides Hyderabad',
+    alt: 'Customer picking up red hatchback at Joy Rides Hyderabad',
     sizeClass: 'gm-tall',
   },
   {
@@ -669,7 +669,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     image: '/images/gallery-4.webp',
-    alt: 'Customer standing beside grey hatchback at Joyrides hub',
+    alt: 'Customer standing beside grey hatchback at Joy Rides hub',
     sizeClass: 'gm-mid',
   },
   {
@@ -696,7 +696,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Yes. Our unlimited-kilometer self-drive plans start from ₹1,499/day on hatchbacks, letting you drive across Hyderabad and outstation routes without per-kilometer surcharges.',
   },
   {
-    question: 'What documents are required to rent a car from Joyrides?',
+    question: 'What documents are required to rent a car from Joy Rides?',
     answer:
       'You need a valid original Driving License along with an Aadhaar Card or Passport for KYC verification. You can share documents on WhatsApp ahead of pickup to speed up handover.',
   },

@@ -81,7 +81,7 @@ const buildOfferWhatsAppUrl = (
   couponCode?: string | null
 ): string => {
   const lines = [
-    `Hello Joyrides Hyderabad, I just submitted an offer on your website:`,
+    `Hello Joy Rides Hyderabad, I just submitted an offer on your website:`,
     `Offer ID: ${result.offerId}`,
     `Car: ${result.carName}`,
     `Dates: ${result.startDate} to ${result.endDate}`,
@@ -146,12 +146,12 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
     if (car) {
       document.title =
         car.selfDriveAvailable === false && car.driverAvailable
-          ? `${car.name} With Driver | Joyrides Hyderabad`
-          : `${car.name} Self-Drive Rental | Joyrides Hyderabad`;
+          ? `${car.name} With Driver | Joy Rides Hyderabad`
+          : `${car.name} Self-Drive Rental | Joy Rides Hyderabad`;
       const bestDaily = getBestAutoDiscountForCar(autoDiscounts, car, 'daily');
       setOfferAmount(String(bestDaily ? bestDaily.finalPrice : car.prices.daily));
     } else {
-      document.title = 'Car Not Found | Joyrides Hyderabad';
+      document.title = 'Car Not Found | Joy Rides Hyderabad';
     }
   }, [car, initialPlan, autoDiscounts]);
 
@@ -236,12 +236,12 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
 
   const directWhatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     effectiveMode === 'driver'
-      ? `Hello Joyrides Hyderabad, I'm interested in renting the ${car.name} With driver (${selectedPlan.toUpperCase()} plan${
+      ? `Hello Joy Rides Hyderabad, I'm interested in renting the ${car.name} With driver (${selectedPlan.toUpperCase()} plan${
           getDriverPlanPrice(selectedPlan)
             ? ` @ ${formatINR(getDriverPlanPrice(selectedPlan)!)}/day with driver`
             : ' — custom quote'
         }). Please share availability.`
-      : `Hello Joyrides Hyderabad, I'm interested in renting the ${car.name} Self-drive (${selectedPlan.toUpperCase()} plan @ ${formatINR(
+      : `Hello Joy Rides Hyderabad, I'm interested in renting the ${car.name} Self-drive (${selectedPlan.toUpperCase()} plan @ ${formatINR(
           effectiveDisplayPrice
         )}/day, Unlimited Kms). Please share availability.`
   )}`;

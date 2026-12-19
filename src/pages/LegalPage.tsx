@@ -28,12 +28,12 @@ export const LegalPage: React.FC<LegalPageProps> = ({ route, onNavigate }) => {
             <h1>Privacy Policy</h1>
             <p className="legal-updated">Last updated: 18 December 2026</p>
             <div className="legal-review-banner" role="note">
-              <strong>Notice (needs review by Joyrides):</strong> This privacy wording summarizes
-              current website data collection and retention practices and needs review by Joyrides
+              <strong>Notice (needs review by Joy Rides):</strong> This privacy wording summarizes
+              current website data collection and retention practices and needs review by Joy Rides
               before final legal sign-off.
             </div>
             <p>
-              Joyrides Self-Drive Car Rentals Hyderabad (&ldquo;we&rdquo;, &ldquo;us&rdquo;)
+              Joy Rides Self-Drive Car Rentals Hyderabad (&ldquo;we&rdquo;, &ldquo;us&rdquo;)
               operates this website. This page explains what personal information we collect, why we
               collect it, how long it is kept, and how you can opt out or request deletion.
             </p>
@@ -71,13 +71,13 @@ export const LegalPage: React.FC<LegalPageProps> = ({ route, onNavigate }) => {
               </li>
             </ul>
 
-            <h2>How long it is kept (needs review by Joyrides)</h2>
+            <h2>How long it is kept (needs review by Joy Rides)</h2>
             <p>
               We keep booking, offer, application, and opted-in marketing contact records only for as
               long as needed to manage active rentals, partner onboarding, legal/tax obligations, or
               until you unsubscribe or ask us to delete your details. Once opted out, we retain a
               minimal suppression record or flag so we do not message you again by mistake, unless
-              you request complete deletion. (Retention schedule: <em>needs review by Joyrides</em>.)
+              you request complete deletion. (Retention schedule: <em>needs review by Joy Rides</em>.)
             </p>
 
             <h2>How to opt out or request deletion</h2>
@@ -108,7 +108,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ route, onNavigate }) => {
 
             <h2>Contact us</h2>
             <p>
-              Joyrides Self-Drive Car Rentals
+              Joy Rides Self-Drive Car Rentals
               <br />
               {ADDRESS_TEXT}
               <br />
@@ -122,7 +122,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ route, onNavigate }) => {
             <h1>Terms &amp; Conditions</h1>
             <p className="legal-updated">Last updated: 15 December 2026</p>
             <p>
-              These terms apply when you book or rent a self-drive car from Joyrides Self-Drive
+              These terms apply when you book or rent a self-drive car from Joy Rides Self-Drive
               Car Rentals (Nizampet, Hyderabad).
             </p>
 
@@ -163,7 +163,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ route, onNavigate }) => {
             <p className="legal-updated">Last updated: 15 December 2026</p>
             <p>
               This policy explains booking confirmations, rescheduling, and refundable security
-              deposit settlements at Joyrides Self-Drive Car Rentals Hyderabad.
+              deposit settlements at Joy Rides Self-Drive Car Rentals Hyderabad.
             </p>
 
             <h2>1. Enquiry &amp; Confirmation</h2>

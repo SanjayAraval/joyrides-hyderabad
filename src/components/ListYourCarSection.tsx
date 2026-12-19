@@ -11,12 +11,12 @@ export const ListYourCarSection: React.FC<ListYourCarSectionProps> = ({ onNaviga
       <div className="container">
         <div className="partner-banner-card">
           <div className="partner-banner-copy">
-            <span className="eyebrow-pill eyebrow-gold">HOST WITH JOYRIDES</span>
+            <span className="eyebrow-pill eyebrow-gold">HOST WITH JOY RIDES</span>
             <h2 className="partner-banner-title">
               Own a Well-Maintained Car in Hyderabad? Turn It Into Monthly Income.
             </h2>
             <p className="partner-banner-sub">
-              Partner your hatchback, sedan, or SUV with Joyrides Self-Drive Rentals in Nizampet.
+              Partner your hatchback, sedan, or SUV with Joy Rides Self-Drive Rentals in Nizampet.
               Apply online in 2 minutes—share basic car details and up to 5 photos without uploading
               any ID or RC papers upfront.
             </p>

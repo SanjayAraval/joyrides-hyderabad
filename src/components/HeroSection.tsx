@@ -11,7 +11,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollTo, onNavigate
     <section id="hero" className="hero-custom-split-section">
       <img
         src="/images/hero-emerald-split.jpg"
-        alt="Joyrides self-drive sedan with emerald and champagne gold backdrop"
+        alt="Joy Rides self-drive sedan with emerald and champagne gold backdrop"
         className="hero-bg-image"
         {...({ fetchpriority: 'high' } as Record<string, string>)}
       />

@@ -40,7 +40,7 @@ const WhatsappOffersPage = lazy(() =>
 );
 
 const LEGAL_ROUTES: LegalRoute[] = ['/privacy', '/terms', '/refund-policy'];
-const HOME_TITLE = 'Joyrides Self-Drive Car Rentals | Unlimited Kilometers in Hyderabad';
+const HOME_TITLE = 'Joy Rides Self-Drive Car Rentals | Unlimited Kilometers in Hyderabad';
 
 const isLegalRoute = (path: string): path is LegalRoute =>
   LEGAL_ROUTES.includes(path as LegalRoute);

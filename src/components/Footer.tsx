@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <BrandLogo variant="footer" />
             </a>
             <p className="footer-bio">
-              Joyrides Self-Drive Car Rentals in Nizampet, Hyderabad. Hourly, daily (from ₹1,499),
+              Joy Rides Self-Drive Car Rentals in Nizampet, Hyderabad. Hourly, daily (from ₹1,499),
               weekly, and monthly plans with unlimited kilometers and 24-hour pickup.
             </p>
           </div>
@@ -150,7 +150,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 Joyrides Self-Drive Car Rentals Hyderabad. All rights reserved.</p>
+          <p>© 2026 Joy Rides Self-Drive Car Rentals Hyderabad. All rights reserved.</p>
           <p className="footer-rating-note">4.5 ★ Google Rating (442+ Reviews) · Nizampet, Hyderabad</p>
         </div>
       </div>

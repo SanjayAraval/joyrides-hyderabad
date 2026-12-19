@@ -12,7 +12,7 @@ const FOUNDERS: FounderProfile[] = [
     image: '/images/founder-owner.webp',
     name: 'Abhi Naidu',
     role: 'Owner',
-    alt: 'Abhi Naidu, owner of Joyrides',
+    alt: 'Abhi Naidu, owner of Joy Rides',
   },
   {
     image: '/images/founder-brother.webp',

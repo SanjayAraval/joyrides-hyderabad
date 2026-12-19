@@ -81,7 +81,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
 
           <div className="fast-booking-map-card">
             <iframe
-              title="Joyrides Self Drive Car Rentals Nizampet Map"
+              title="Joy Rides Self Drive Car Rentals Nizampet Map"
               src={MAP_EMBED_URL}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
