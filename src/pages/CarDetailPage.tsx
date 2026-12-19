@@ -29,6 +29,7 @@ import {
   formatDiscountBadge,
   getBestAutoDiscountForCar,
 } from '../lib/discountUtils';
+import { getCarThumbnailUrl } from '../lib/imageCompression';
 import { DiscountRow } from '../lib/supabase';
 import {
   recordContact,
@@ -412,7 +413,14 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
                   </span>
                 )}
               </div>
-              <img src={activePhoto.src} alt={activePhoto.alt} />
+              <img
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                width={1600}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
             <div className="car-gallery-thumbs" role="list" aria-label={`${car.name} photo gallery`}>
@@ -425,7 +433,17 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
                   aria-pressed={idx === activePhotoIndex}
                   onClick={() => setActivePhotoIndex(idx)}
                 >
-                  <img src={photo.src} alt={photo.alt} />
+                  <img
+                    src={getCarThumbnailUrl(photo.src)}
+                    alt={photo.alt}
+                    width={600}
+                    height={375}
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== photo.src) e.currentTarget.src = photo.src;
+                    }}
+                  />
                 </button>
               ))}
             </div>
@@ -649,7 +667,17 @@ export const CarDetailPage: React.FC<CarDetailPageProps> = ({
                     <p className="car-card-category">{rel.category}</p>
                   </div>
                   <div className="car-card-image-box">
-                    <img src={rel.image} alt={`${rel.name} self-drive rental`} loading="lazy" />
+                    <img
+                      src={getCarThumbnailUrl(rel.image)}
+                      alt={`${rel.name} self-drive rental`}
+                      width={600}
+                      height={375}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        if (e.currentTarget.src !== rel.image) e.currentTarget.src = rel.image;
+                      }}
+                    />
                   </div>
                   <div className="car-card-price-row">
                     <div className="car-card-price">

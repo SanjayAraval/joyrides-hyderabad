@@ -5,16 +5,15 @@ import {
   CheckCircle2,
   Edit3,
   ExternalLink,
-  ImagePlus,
   Lock,
   LogOut,
   Plus,
   Search,
   ShieldCheck,
   Trash2,
-  Upload,
   X,
 } from 'lucide-react';
+import { AdminCarPhotoUploader } from '../components/AdminCarPhotoUploader';
 import { AdminContactsPanel } from '../components/AdminContactsPanel';
 import { AdminDiscountsPanel } from '../components/AdminDiscountsPanel';
 import { AdminOffersPanel } from '../components/AdminOffersPanel';
@@ -23,7 +22,6 @@ import { FLEET_CATEGORIES } from '../data/fleetData';
 import {
   AdminCarRecord,
   deleteAdminCar,
-  deleteCarPhotoByUrl,
   fetchAdminCars,
   fetchOptOutRequestedCount,
   fetchPendingApplicationsCount,
@@ -33,7 +31,6 @@ import {
   saveAdminCar,
   slugifyCarName,
   toggleCarAvailability,
-  uploadCarPhoto,
 } from '../lib/adminQueries';
 import { CarFaqJson, isSupabaseConfigured, supabase } from '../lib/supabase';
 
@@ -168,8 +165,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState<CarFormState>(() => emptyFormState(17));
   const [saving, setSaving] = useState(false);
-  const [uploadingMain, setUploadingMain] = useState(false);
-  const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [uploadingPhotos, setUploadingPhotos] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   const [deleteTarget, setDeleteTarget] = useState<AdminCarRecord | null>(null);
@@ -418,78 +414,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
       setBanner({ type: 'error', text: msg });
     } finally {
       setTogglingId(null);
-    }
-  };
-
-  const handleMainPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-
-    setFormError(null);
-    setUploadingMain(true);
-    try {
-      const url = await uploadCarPhoto(form.slug || form.name || 'car', file, 'main');
-      setForm((prev) => ({
-        ...prev,
-        image_url: url,
-        gallery_urls: prev.gallery_urls.includes(url)
-          ? prev.gallery_urls
-          : [url, ...prev.gallery_urls],
-      }));
-    } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Main photo upload failed.');
-    } finally {
-      setUploadingMain(false);
-    }
-  };
-
-  const handleGalleryPhotosUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    e.target.value = '';
-    if (files.length === 0) return;
-
-    setFormError(null);
-    setUploadingGallery(true);
-    try {
-      const uploadedUrls: string[] = [];
-      for (const file of files) {
-        const url = await uploadCarPhoto(form.slug || form.name || 'car', file, 'gallery');
-        uploadedUrls.push(url);
-      }
-      setForm((prev) => ({
-        ...prev,
-        image_url: prev.image_url || uploadedUrls[0] || '',
-        gallery_urls: [...prev.gallery_urls, ...uploadedUrls],
-      }));
-    } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Gallery upload failed.');
-    } finally {
-      setUploadingGallery(false);
-    }
-  };
-
-  const handleRemoveMainPhoto = async () => {
-    const oldUrl = form.image_url;
-    setForm((prev) => ({
-      ...prev,
-      image_url: '',
-      gallery_urls: prev.gallery_urls.filter((u) => u !== oldUrl),
-    }));
-    if (oldUrl) {
-      await deleteCarPhotoByUrl(oldUrl);
-    }
-  };
-
-  const handleRemoveGalleryPhoto = async (index: number) => {
-    const removedUrl = form.gallery_urls[index];
-    setForm((prev) => ({
-      ...prev,
-      gallery_urls: prev.gallery_urls.filter((_, idx) => idx !== index),
-      image_url: prev.image_url === removedUrl ? '' : prev.image_url,
-    }));
-    if (removedUrl) {
-      await deleteCarPhotoByUrl(removedUrl);
     }
   };
 
@@ -1178,83 +1102,25 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
                 <span>Available on public fleet &amp; /cars/{form.slug || '<slug>'}</span>
               </label>
 
-              {/* Main Photo Upload */}
-              <div className="admin-photo-section">
-                <div className="admin-photo-header">
-                  <strong>Main Photo *</strong>
-                  <label className="admin-upload-btn">
-                    <Upload size={14} />
-                    <span>{uploadingMain ? 'Uploading…' : 'Upload Main Photo'}</span>
-                    <input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/avif"
-                      disabled={uploadingMain}
-                      onChange={handleMainPhotoUpload}
-                    />
-                  </label>
-                </div>
-
-                <div className="admin-main-photo-row">
-                  {form.image_url ? (
-                    <div className="admin-photo-preview-card">
-                      <img src={form.image_url} alt="Main preview" />
-                      <button
-                        type="button"
-                        className="admin-photo-remove"
-                        aria-label="Remove main photo"
-                        onClick={() => void handleRemoveMainPhoto()}
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="admin-photo-placeholder">No main photo selected</div>
-                  )}
-                  <input
-                    type="text"
-                    aria-label="Main photo URL"
-                    placeholder="/images/fleet-creta.webp or uploaded URL"
-                    value={form.image_url}
-                    onChange={(e) => setForm((prev) => ({ ...prev, image_url: e.target.value }))}
-                  />
-                </div>
-              </div>
-
-              {/* Gallery Photos Upload */}
-              <div className="admin-photo-section">
-                <div className="admin-photo-header">
-                  <strong>Gallery Photos ({form.gallery_urls.length})</strong>
-                  <label className="admin-upload-btn">
-                    <ImagePlus size={14} />
-                    <span>{uploadingGallery ? 'Uploading…' : 'Add Gallery Photos'}</span>
-                    <input
-                      type="file"
-                      multiple
-                      accept="image/jpeg,image/png,image/webp,image/avif"
-                      disabled={uploadingGallery}
-                      onChange={handleGalleryPhotosUpload}
-                    />
-                  </label>
-                </div>
-
-                {form.gallery_urls.length > 0 && (
-                  <div className="admin-gallery-grid">
-                    {form.gallery_urls.map((url, idx) => (
-                      <div key={`${url}-${idx}`} className="admin-photo-preview-card">
-                        <img src={url} alt={`Gallery ${idx + 1}`} />
-                        <button
-                          type="button"
-                          className="admin-photo-remove"
-                          aria-label={`Delete gallery photo ${idx + 1}`}
-                          onClick={() => void handleRemoveGalleryPhoto(idx)}
-                        >
-                          <X size={14} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <AdminCarPhotoUploader
+                slugHint={form.slug || form.name || 'car'}
+                mainUrl={form.image_url}
+                galleryUrls={form.gallery_urls}
+                onBusyChange={setUploadingPhotos}
+                onUpdate={(updater) =>
+                  setForm((prev) => {
+                    const updated = updater({
+                      mainUrl: prev.image_url,
+                      galleryUrls: prev.gallery_urls,
+                    });
+                    return {
+                      ...prev,
+                      image_url: updated.mainUrl,
+                      gallery_urls: updated.galleryUrls,
+                    };
+                  })
+                }
+              />
 
               {/* What's Included List */}
               <div className="admin-list-section">
@@ -1380,7 +1246,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, onCarsMutated 
                 <button
                   type="submit"
                   className="admin-btn-gold"
-                  disabled={saving || uploadingMain || uploadingGallery}
+                  disabled={saving || uploadingPhotos}
                 >
                   {saving ? 'Saving…' : form.existingId ? 'Save Changes' : 'Create Car'}
                 </button>

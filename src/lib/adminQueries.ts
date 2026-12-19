@@ -1,4 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
+import { compressCarPhoto, deriveCarThumbStoragePath } from './imageCompression';
 import {
   CarFaqJson,
   CarRow,
@@ -14,7 +15,7 @@ import {
 } from './supabase';
 
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+export const MAX_IMAGE_BYTES = 15 * 1024 * 1024; // 15 MB pre-compression limit
 
 export interface AdminCarRecord extends CarRow {
   min_price_daily: number;
@@ -197,7 +198,12 @@ export async function deleteCarPhotoByUrl(url: string): Promise<void> {
   if (!supabase) return;
   const path = extractCarPhotosStoragePath(url);
   if (!path) return;
-  const { error } = await supabase.storage.from('car-photos').remove([path]);
+
+  const paths = [path];
+  const thumbPath = deriveCarThumbStoragePath(path);
+  if (thumbPath) paths.push(thumbPath);
+
+  const { error } = await supabase.storage.from('car-photos').remove(paths);
   if (error) {
     console.warn('[admin] Failed to remove car-photos object:', error.message);
   }
@@ -212,9 +218,16 @@ export async function deleteAdminCar(
   const { error } = await supabase.from('cars').delete().eq('id', carId);
   if (error) throw new Error(error.message);
 
-  const paths = Array.from(
-    new Set(urlsToClean.map(extractCarPhotosStoragePath).filter((p): p is string => Boolean(p)))
-  );
+  const pathSet = new Set<string>();
+  for (const url of urlsToClean) {
+    const p = extractCarPhotosStoragePath(url);
+    if (p) {
+      pathSet.add(p);
+      const thumbPath = deriveCarThumbStoragePath(p);
+      if (thumbPath) pathSet.add(thumbPath);
+    }
+  }
+  const paths = Array.from(pathSet);
   if (paths.length > 0) {
     await supabase.storage.from('car-photos').remove(paths);
   }
@@ -225,38 +238,148 @@ export function validateCarImageFile(file: File): string | null {
     return `Unsupported file type (${file.type || 'unknown'}). Upload JPG, PNG, WebP, or AVIF.`;
   }
   if (file.size > MAX_IMAGE_BYTES) {
-    return `File "${file.name}" exceeds 5 MB (${(file.size / (1024 * 1024)).toFixed(1)} MB).`;
+    return `File "${file.name}" exceeds 15 MB (${(file.size / (1024 * 1024)).toFixed(1)} MB).`;
   }
   return null;
+}
+
+export interface CarPhotoUploadProgress {
+  stage: 'compressing' | 'uploading';
+  percent: number;
+}
+
+export interface UploadedCarPhotoResult {
+  fullUrl: string;
+  thumbUrl: string;
+  originalBytes: number;
+  fullBytes: number;
+  thumbBytes: number;
+}
+
+function uploadBlobWithXhr(
+  bucket: string,
+  objectPath: string,
+  blob: Blob,
+  accessToken: string,
+  onProgress: (fraction: number) => void
+): Promise<void> {
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+
+  if (!supabaseUrl || !anonKey) {
+    return Promise.reject(new Error('Supabase is not configured.'));
+  }
+
+  const encodedPath = objectPath
+    .split('/')
+    .map((seg) => encodeURIComponent(seg))
+    .join('/');
+  const endpoint = `${supabaseUrl.replace(/\/+$/, '')}/storage/v1/object/${bucket}/${encodedPath}`;
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', endpoint, true);
+    xhr.setRequestHeader('apikey', anonKey);
+    xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
+    xhr.setRequestHeader('x-upsert', 'false');
+    xhr.setRequestHeader('Content-Type', blob.type || 'image/webp');
+
+    xhr.upload.onprogress = (ev) => {
+      if (ev.lengthComputable && ev.total > 0) {
+        onProgress(Math.min(1, Math.max(0, ev.loaded / ev.total)));
+      }
+    };
+
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        onProgress(1);
+        resolve();
+        return;
+      }
+      let message = `Upload failed (HTTP ${xhr.status}).`;
+      try {
+        const parsed = JSON.parse(xhr.responseText) as { message?: string; error?: string };
+        if (parsed?.message) message = parsed.message;
+        else if (parsed?.error) message = parsed.error;
+      } catch {
+        // Use HTTP status fallback message
+      }
+      reject(new Error(message));
+    };
+
+    xhr.onerror = () => {
+      reject(new Error('Network error while uploading compressed photo. Check connection and retry.'));
+    };
+
+    xhr.onabort = () => {
+      reject(new Error('Upload was cancelled.'));
+    };
+
+    xhr.send(blob);
+  });
+}
+
+/**
+ * Compresses a raw phone photo in the browser (1600px full WebP + 600px thumb WebP @ q80)
+ * and uploads ONLY the compressed WebP files to `car-photos` with real XHR progress events.
+ */
+export async function uploadCompressedCarPhoto(
+  slug: string,
+  file: File,
+  onProgress?: (progress: CarPhotoUploadProgress) => void
+): Promise<UploadedCarPhotoResult> {
+  if (!supabase) throw new Error('Supabase is not configured.');
+
+  onProgress?.({ stage: 'compressing', percent: 10 });
+  const compressed = await compressCarPhoto(file);
+  onProgress?.({ stage: 'uploading', percent: 20 });
+
+  const { data: sessionData, error: sessionErr } = await supabase.auth.getSession();
+  const accessToken = sessionData.session?.access_token;
+  if (sessionErr || !accessToken) {
+    throw new Error('Your admin session expired. Please sign in again.');
+  }
+
+  const cleanSlug = slugifyCarName(slug) || 'car';
+  const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const thumbPath = `cars/${cleanSlug}/photo-${uniqueSuffix}-thumb.webp`;
+  const fullPath = `cars/${cleanSlug}/photo-${uniqueSuffix}-full.webp`;
+
+  // Upload 600px thumbnail (20% -> 45% of bar)
+  await uploadBlobWithXhr('car-photos', thumbPath, compressed.thumbBlob, accessToken, (fraction) => {
+    onProgress?.({ stage: 'uploading', percent: Math.round(20 + fraction * 25) });
+  });
+
+  // Upload 1600px full WebP (45% -> 100% of bar)
+  try {
+    await uploadBlobWithXhr('car-photos', fullPath, compressed.fullBlob, accessToken, (fraction) => {
+      onProgress?.({ stage: 'uploading', percent: Math.round(45 + fraction * 55) });
+    });
+  } catch (err) {
+    // Best-effort cleanup of orphan thumbnail if full upload fails
+    await supabase.storage.from('car-photos').remove([thumbPath]);
+    throw err;
+  }
+
+  const fullUrl = supabase.storage.from('car-photos').getPublicUrl(fullPath).data.publicUrl;
+  const thumbUrl = supabase.storage.from('car-photos').getPublicUrl(thumbPath).data.publicUrl;
+
+  return {
+    fullUrl,
+    thumbUrl,
+    originalBytes: compressed.originalBytes,
+    fullBytes: compressed.fullBytes,
+    thumbBytes: compressed.thumbBytes,
+  };
 }
 
 export async function uploadCarPhoto(
   slug: string,
   file: File,
-  kind: 'main' | 'gallery'
+  _kind: 'main' | 'gallery'
 ): Promise<string> {
-  if (!supabase) throw new Error('Supabase is not configured.');
-
-  const validationError = validateCarImageFile(file);
-  if (validationError) throw new Error(validationError);
-
-  const cleanSlug = slugifyCarName(slug) || 'car';
-  const extMatch = file.name.toLowerCase().match(/\.([a-z0-9]+)$/);
-  const ext = extMatch?.[1] || (file.type === 'image/png' ? 'png' : 'webp');
-  const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-  const path = `cars/${cleanSlug}/${kind}-${uniqueSuffix}.${ext}`;
-
-  const { error } = await supabase.storage.from('car-photos').upload(path, file, {
-    contentType: file.type,
-    upsert: false,
-  });
-
-  if (error) {
-    throw new Error(`Upload failed: ${error.message}`);
-  }
-
-  const { data } = supabase.storage.from('car-photos').getPublicUrl(path);
-  return data.publicUrl;
+  const res = await uploadCompressedCarPhoto(slug, file);
+  return res.fullUrl;
 }
 
 export interface SaveAdminDiscountInput {

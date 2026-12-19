@@ -8,6 +8,7 @@ import {
   RentalPlan,
 } from '../data/fleetData';
 import { getBestAutoDiscountForCar } from '../lib/discountUtils';
+import { getCarThumbnailUrl } from '../lib/imageCompression';
 import { DiscountRow } from '../lib/supabase';
 
 interface FleetSectionProps {
@@ -136,9 +137,15 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
 
                 <a href={carHref} className="car-card-image-box" onClick={handleOpenCar}>
                   <img
-                    src={car.image}
+                    src={getCarThumbnailUrl(car.image)}
                     alt={`${car.name} unlimited-km self-drive rental`}
+                    width={600}
+                    height={375}
                     loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== car.image) e.currentTarget.src = car.image;
+                    }}
                   />
                 </a>
 

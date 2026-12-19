@@ -4640,3 +4640,329 @@ select {
     justify-content: center;
   }
 }
+
+/* =========================================
+   Admin Car Photo Uploader (Compression, Dropzone, Reorder, Progress)
+   ========================================= */
+.admin-photo-tip {
+  margin: 4px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--jr-emerald);
+}
+
+.admin-upload-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-photo-dropzone {
+  margin-top: 12px;
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 2px dashed #b9ccc3;
+  background: #ffffff;
+  color: #1f332b;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.admin-photo-dropzone:hover,
+.admin-photo-dropzone.drag-active {
+  border-color: var(--jr-gold);
+  background: #fffbeb;
+}
+
+.admin-photo-dropzone.full {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.admin-photo-dropzone strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0e1b17;
+}
+
+.admin-photo-dropzone span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: #5b6d65;
+  line-height: 1.4;
+}
+
+.admin-photo-notice {
+  margin: 10px 0 0;
+}
+
+.admin-photo-savings {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-photo-queue {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-queue-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #d5e0db;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-queue-item.is-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.admin-queue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-queue-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0e1b17;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-queue-pct {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--jr-emerald);
+  white-space: nowrap;
+}
+
+.admin-queue-item.is-error .admin-queue-pct {
+  color: #991b1b;
+}
+
+.admin-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: #e5ece8;
+  overflow: hidden;
+}
+
+.admin-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--jr-emerald) 0%, var(--jr-gold) 100%);
+  transition: width 0.14s ease;
+}
+
+.admin-queue-error-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-queue-error-text {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #991b1b;
+  flex: 1 1 200px;
+}
+
+.admin-queue-error-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-queue-retry-btn,
+.admin-queue-dismiss-btn {
+  padding: 6px 10px;
+  font-size: 0.76rem;
+}
+
+.admin-photo-cards-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-photo-card-tile {
+  border: 1.5px solid #d5e0db;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-photo-card-tile.is-main {
+  border-color: var(--jr-gold);
+  box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.25);
+}
+
+.admin-photo-tile-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #eef4f1;
+}
+
+.admin-photo-tile-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-photo-order-pill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(8, 41, 32, 0.82);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.admin-photo-main-pill {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--jr-gold);
+  color: #082920;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.admin-photo-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px;
+  background: #f9fbfa;
+  border-top: 1px solid #e5ece8;
+}
+
+.admin-photo-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid #cfdcd5;
+  background: #ffffff;
+  color: #1f332b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-photo-action-btn.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+  cursor: default;
+}
+
+.admin-photo-reorder-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.admin-photo-tap-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid #cfdcd5;
+  background: #ffffff;
+  color: #1f332b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.admin-photo-tap-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.admin-photo-tap-btn.danger {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.admin-photo-url-fallback {
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .admin-photo-dropzone {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-photo-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-photo-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-photo-action-btn {
+    justify-content: center;
+    min-height: 36px;
+  }
+
+  .admin-photo-reorder-pair {
+    justify-content: space-between;
+  }
+
+  .admin-photo-tap-btn {
+    flex: 1 1 0;
+    height: 36px;
+  }
+}

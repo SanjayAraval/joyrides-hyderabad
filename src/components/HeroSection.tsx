@@ -12,7 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollTo }) => {
         src="/images/hero-emerald-split.jpg"
         alt="Joyrides self-drive sedan with emerald and champagne gold backdrop"
         className="hero-bg-image"
-        fetchPriority="high"
+        {...({ fetchpriority: 'high' } as Record<string, string>)}
       />
       <div className="hero-left-scrim" aria-hidden="true" />
 
